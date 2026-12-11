@@ -147,3 +147,11 @@ hr { border: 0; border-top: 1px solid var(--line); width: 100%; }
 .sheet .close { position: absolute; right: 12px; top: 12px; border: 0; background: transparent; font-size: 20px; color: var(--muted); }
 @keyframes up { from { transform: translateY(40px); opacity: .4; } }
 .guide h2 { font-size: 19px; margin: 22px 0 6px; } .guide li { margin: 4px 0; }
+
+.toast { position: fixed; left: 16px; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); max-width: 600px; margin: 0 auto;
+  background: var(--fg); color: var(--bg); padding: 12px 14px; border-radius: 14px; font-size: 15px; z-index: 30;
+  opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; }
+.toast.show { opacity: 1; transform: none; }
+/* iOS: never let inputs be smaller than 16px (avoids zoom), and make sure taps reach them */
+input, select, textarea { font-size: max(16px, 1em); touch-action: manipulation; }
+.actions { pointer-events: none; } .actions > * { pointer-events: auto; }

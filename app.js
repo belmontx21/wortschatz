@@ -25,7 +25,9 @@ const T = {
     kind_r:'Reconocer', kind_p:'Producir', kind_l:'Escuchar', kind_f:'Formas', kind_g:'Gramática',
     progress:'Progreso por mazo', saved:'Guardado', intervalNow:'<1 min', d:'d', mo:'m', y:'a',
     phrase:'Expresión', verb:'verbo', noun:'sustantivo', adj:'adjetivo', adv:'adverbio', conjw:'conjunción', prep:'preposición',
-    persistWarn:'Consejo: exporta una copia de seguridad de vez en cuando.'
+    persistWarn:'Consejo: exporta una copia de seguridad de vez en cuando.',
+    noSound:'Sin sonido: revisa que el iPhone no esté en modo silencio (interruptor lateral) y que el volumen esté alto.',
+    noSpeech:'Este navegador no puede leer en voz alta. Abre la app en Safari.'
   },
   en: {
     navHome:'Home', navStudy:'Study', navBrowse:'Words', navGrammar:'Grammar', navSettings:'Settings',
@@ -48,7 +50,9 @@ const T = {
     kind_r:'Recognise', kind_p:'Produce', kind_l:'Listen', kind_f:'Forms', kind_g:'Grammar',
     progress:'Progress by deck', saved:'Saved', intervalNow:'<1 min', d:'d', mo:'mo', y:'y',
     phrase:'Phrase', verb:'verb', noun:'noun', adj:'adjective', adv:'adverb', conjw:'conjunction', prep:'preposition',
-    persistWarn:'Tip: export a backup now and then.'
+    persistWarn:'Tip: export a backup now and then.',
+    noSound:'No sound: check the iPhone isn\'t in silent mode (side switch / Action button) and the volume is up.',
+    noSpeech:'This browser can\'t speak. Open the app in Safari.'
   }
 };
 let S; // app state
@@ -88,8 +92,8 @@ let saveTimer;
 const save = () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => DB.set('state', S), 150); };
 
 const defaultState = () => ({
-  v: 1, cards: {},
-  settings: { ui: 'es', newPerDay: 15, grammarPerDay: 5, decks: { core: true, beruf: true, design: true, redemittel: true },
+  v: 2, cards: {},
+  settings: { ui: 'en', newPerDay: 15, grammarPerDay: 5, decks: { core: true, beruf: true, design: true, redemittel: true },
               voice: '', rate: 0.9, autoplay: true },
   daily: { date: '', newDone: 0, grammarDone: 0, reviews: 0 },
   streak: { last: '', count: 0 }
@@ -214,14 +218,41 @@ function pronNotes(w) {
 let VOICES = [];
 function loadVoices() { VOICES = (speechSynthesis?.getVoices() || []).filter(v => /^de/i.test(v.lang)); }
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+let lastUtt = null, speechUnlocked = false;
+const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
+// iOS: speech must first be started inside a tap, and is muted by the silent switch unless the audio session is "playback".
+function unlockSpeech(e) {
+  if (speechUnlocked || !('speechSynthesis' in window)) return;
+  if (e && e.target && e.target.closest && e.target.closest('.spk')) return; // the speaker button unlocks by speaking itself
+  speechUnlocked = true;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+  const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'de-DE';
+  speechSynthesis.speak(u); loadVoices();
+}
 function speak(text, slow) {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/…/g, ''));
-  u.lang = 'de-DE'; u.rate = (S.settings.rate || 0.9) * (slow ? 0.7 : 1);
-  const v = VOICES.find(v => v.voiceURI === S.settings.voice) || VOICES.find(v => /de-DE/i.test(v.lang)) || VOICES[0];
-  if (v) u.voice = v;
-  speechSynthesis.speak(u);
+  if (!('speechSynthesis' in window)) { toast(t('noSpeech')); return; }
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+  speechUnlocked = true;
+  const go = () => {
+    const u = new SpeechSynthesisUtterance(text.replace(/…/g, ''));
+    u.lang = 'de-DE'; u.rate = (S.settings.rate || 0.9) * (slow ? 0.7 : 1);
+    if (!VOICES.length) loadVoices();
+    const v = VOICES.find(v => v.voiceURI === S.settings.voice) || VOICES.find(v => /de[-_]DE/i.test(v.lang)) || VOICES[0];
+    if (v) u.voice = v;
+    lastUtt = u; // keep a reference so Safari doesn't garbage-collect it mid-speech
+    let started = false; u.onstart = () => { started = true; };
+    speechSynthesis.speak(u);
+    if (speechSynthesis.paused) speechSynthesis.resume();
+    setTimeout(() => { if (!started && !speechSynthesis.speaking) toast(VOICES.length ? t('noSound') : t('noVoice')); }, 1800);
+  };
+  if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(go, 80); } else go();
+}
+let toastTimer;
+function toast(msg) {
+  let el = document.getElementById('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 6000);
 }
 const spk = (text, label = '🔊') => `<button class="spk" data-say="${esc(text)}" aria-label="Play">${label}</button>`;
 
@@ -465,8 +496,8 @@ function renderCard(id) {
       ${input ? `<button class="primary big" id="check">${t('check')}</button>` : `<button class="primary big" id="reveal">${t('show')}</button>`}
     </div>`;
 
-  if (S.settings.autoplay && autoSay) setTimeout(() => speak(autoSay), 250);
-  const first = $('#ans') || $('[data-f="0"]'); if (first) setTimeout(() => first.focus(), 50);
+  if (S.settings.autoplay && autoSay && speechUnlocked) setTimeout(() => speak(autoSay), 250);
+  const first = $('#ans') || $('[data-f="0"]'); if (first && !IS_TOUCH) setTimeout(() => first.focus(), 50);
 
   const showRating = (suggest) => {
     $('#back').hidden = false;
@@ -559,7 +590,7 @@ function viewGrammar() {
 function viewSettings() {
   const s = S.settings;
   view().innerHTML = `<form class="settings" onsubmit="return false">
-    <label>${t('uiLang')}<select id="ui"><option value="es">Español</option><option value="en">English</option></select></label>
+    <label>${t('uiLang')}<select id="ui"><option value="en">English</option><option value="es">Español</option></select></label>
     <label>${t('newPerDay')} <b id="npdv">${s.newPerDay}</b><input id="npd" type="range" min="0" max="60" step="5" value="${s.newPerDay}"></label>
     <label>${t('grammarPerDay')} <b id="gpdv">${s.grammarPerDay}</b><input id="gpd" type="range" min="0" max="20" value="${s.grammarPerDay}"></label>
     <fieldset><legend>${t('decks')}</legend>${Object.keys(DATA.decks).map(d => `<label class="row"><input type="checkbox" data-deck="${d}" ${s.decks[d] !== false ? 'checked' : ''}> ${esc(deckName(d))} <small>(${DATA.decks[d].words.length})</small></label>`).join('')}</fieldset>
@@ -623,7 +654,7 @@ function viewGuide() {
     <li><b>sh</b> = sch · <b>ts</b> = z · <b>v</b> = w · <b>f</b> = v</li><li><b>z</b> = s sonora, zumbido de abeja (Sonne → ZO-ne)</li>
     <li><b>gue/gui</b> = g siempre fuerte · <b>ü/ö</b> = i/e con labios de u/o</li><li><b>-a</b> final = -er alemán (Lehrer → LEE-ra)</li></ul>
     <h2>Instalar en el iPhone</h2><p>Abre la web en Safari → botón Compartir → <b>Añadir a pantalla de inicio</b>. Funciona sin conexión.</p>
-    <p>Para mejor audio: Ajustes → Accesibilidad → Contenido leído → Voces → Alemán → descarga una voz «Mejorada» (p. ej. Anna).</p>
+    <p>Para mejor audio: Ajustes → Accesibilidad → Contenido leído → Voces → Alemán → descarga una voz «Mejorada» (p. ej. Anna). <b>¿Sin sonido?</b> Desactiva el modo silencio (interruptor lateral o botón de Acción) y sube el volumen.</p>
     <h2>Copia de seguridad</h2><p>Tu progreso vive solo en este dispositivo. Usa Ajustes → Exportar de vez en cuando y guárdalo en Archivos/iCloud.</p></article>`
   : `<article class="guide">
     <h2>How it works</h2>
@@ -636,7 +667,7 @@ function viewGuide() {
     <li><b>sh</b> = sch · <b>ts</b> = z · <b>v</b> = w · <b>f</b> = v</li><li><b>z</b> = voiced s (Sonne → ZON-nuh)</li>
     <li><b>ü/ö</b> = „ee“/„ay“ with rounded lips · <b>uh</b> = final -e/-er</li></ul>
     <h2>Install on iPhone</h2><p>Open the site in Safari → Share → <b>Add to Home Screen</b>. Works offline.</p>
-    <p>Better audio: Settings → Accessibility → Spoken Content → Voices → German → download an “Enhanced” voice (e.g. Anna).</p>
+    <p>Better audio: Settings → Accessibility → Spoken Content → Voices → German → download an “Enhanced” voice (e.g. Anna). <b>No sound?</b> Turn off Silent Mode (side switch or Action button) and turn the volume up.</p>
     <h2>Backups</h2><p>Progress lives only on this device. Use Settings → Export now and then and save it to Files/iCloud.</p></article>`;
 }
 
@@ -658,12 +689,19 @@ function route() {
 (async function boot() {
   await DB.open();
   S = (await DB.get('state')) || defaultState();
+  if ((S.v || 1) < 2) { S.settings = { ...(S.settings || {}), ui: 'en' }; S.v = 2; DB.set('state', S); }
   S.settings = { ...defaultState().settings, ...S.settings, decks: { ...defaultState().settings.decks, ...(S.settings?.decks || {}) } };
   try { await loadData(); } catch (e) { view().innerHTML = `<p class="pad">Could not load data: ${esc(e.message)}</p>`; return; }
   navigator.storage?.persist?.();
   document.addEventListener('click', e => { const b = e.target.closest('.spk'); if (b) { e.preventDefault(); e.stopPropagation(); speak(b.dataset.say, b.textContent.includes('🐢')); } }, true);
+  document.addEventListener('pointerdown', unlockSpeech, { capture: true, passive: true });
+  document.addEventListener('touchend', unlockSpeech, { capture: true, passive: true });
   $('#modalClose').onclick = closeModal; $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
   window.addEventListener('hashchange', route);
   renderStreak(); route();
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+    let reloaded = false; const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+  }
 })();
