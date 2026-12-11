@@ -30,6 +30,23 @@
   <a href="#settings" data-tab="settings"><span class="ico">⚙</span><span data-t="navSettings"></span></a>
 </nav>
 <div id="modal" class="modal" hidden><div class="sheet" role="dialog" aria-modal="true"><button class="close" id="modalClose" aria-label="Close">✕</button><div id="modalBody"></div></div></div>
-<script src="app.js"></script>
+<div id="errbox" hidden style="position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:99;background:#b3261e;color:#fff;padding:10px 12px;border-radius:12px;font:13px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap"></div>
+<script>
+  window.APP_VERSION = 'v3';
+  (function () {
+    var box = document.getElementById('errbox');
+    function show(msg) { box.hidden = false; box.textContent = 'Wortschatz ' + window.APP_VERSION + ' error:\n' + msg + '\n\n(Screenshot this and send it to Claude)'; }
+    window.addEventListener('error', function (e) { show((e.message || e) + (e.filename ? '\n' + e.filename.split('/').pop() + ':' + e.lineno : '')); });
+    window.addEventListener('unhandledrejection', function (e) { show('Promise: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason)); });
+    // ?reset clears the offline copy of the app (not your progress) and reloads fresh
+    if (/[?&]reset/.test(location.search)) {
+      Promise.all([
+        navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }) : 0,
+        window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : 0
+      ]).then(function () { location.replace(location.pathname + '#home'); });
+    }
+  })();
+</script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

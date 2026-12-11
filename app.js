@@ -604,7 +604,7 @@ function viewSettings() {
     <button type="button" id="exp">${t('exportB')}</button>
     <label class="filebtn">${t('importB')}<input type="file" id="imp" accept="application/json,.json" hidden></label>
     <button type="button" class="danger" id="rst">${t('reset')}</button>
-    <p class="muted small"><a href="#guide">${t('guide')}</a></p>
+    <p class="muted small"><a href="#guide">${t('guide')}</a> · ${window.APP_VERSION || ''} · <a href="?reset">reset app cache</a></p>
   </form>`;
   $('#ui').value = s.ui; $('#voice').value = s.voice;
   const upd = () => { save(); };
@@ -701,7 +701,6 @@ function route() {
   renderStreak(); route();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
-    let reloaded = false; const hadController = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+
   }
 })();
