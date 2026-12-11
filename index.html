@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wortschatz</title>
+<meta name="description" content="Personal German trainer (A2 → C1) with spaced repetition">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Wortschatz">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="title">Wortschatz</h1>
+  <span id="streak" class="streak" aria-live="polite"></span>
+</header>
+<main id="view" tabindex="-1"></main>
+<nav class="tabs" id="tabs">
+  <a href="#home" data-tab="home"><span class="ico">◎</span><span data-t="navHome"></span></a>
+  <a href="#study" data-tab="study"><span class="ico">▶</span><span data-t="navStudy"></span></a>
+  <a href="#browse" data-tab="browse"><span class="ico">≡</span><span data-t="navBrowse"></span></a>
+  <a href="#grammar" data-tab="grammar"><span class="ico">§</span><span data-t="navGrammar"></span></a>
+  <a href="#settings" data-tab="settings"><span class="ico">⚙</span><span data-t="navSettings"></span></a>
+</nav>
+<div id="modal" class="modal" hidden><div class="sheet" role="dialog" aria-modal="true"><button class="close" id="modalClose" aria-label="Close">✕</button><div id="modalBody"></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>

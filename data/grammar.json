@@ -1,0 +1,162 @@
+{
+"topics": [
+{"id":"g-perfekt","lvl":"A2","de":"Perfekt: haben oder sein?","es":"Perfekt: ¿haben o sein?","en":"Perfect tense: haben or sein?",
+"explEs":"El Perfekt = haben/sein conjugado (posición 2) + participio al final. Se usa „sein“ con verbos de movimiento o cambio de estado sin objeto directo (gehen, fahren, kommen, aufstehen, sterben, werden) y con sein/bleiben. Todo lo demás usa „haben“.",
+"explEn":"Perfekt = conjugated haben/sein (position 2) + participle at the end. Use „sein“ for verbs of motion or change of state with no direct object (gehen, fahren, kommen, aufstehen, sterben, werden), plus sein/bleiben. Everything else takes „haben“.",
+"drills":[
+{"q":"Wir ___ gestern ins Kino gegangen.","a":["sind"],"whyEs":"gehen = movimiento → sein.","whyEn":"gehen = motion → sein."},
+{"q":"Ich ___ heute um sechs aufgestanden.","a":["bin"],"whyEs":"aufstehen = cambio de posición → sein.","whyEn":"aufstehen = change of position → sein."},
+{"q":"Sie ___ den ganzen Abend gearbeitet.","a":["hat"],"whyEs":"arbeiten no es movimiento → haben.","whyEn":"arbeiten isn't motion → haben."},
+{"q":"Ich habe das Auto in die Werkstatt ___ (fahren).","a":["gefahren"],"whyEs":"Con objeto directo (das Auto), fahren usa haben, pero el participio es igual.","whyEn":"With a direct object (das Auto) fahren takes haben – same participle."}
+]},
+{"id":"g-dativ","lvl":"A2","de":"Dativ: Artikel und Verben","es":"Dativo: artículos y verbos","en":"Dative: articles and verbs",
+"explEs":"Dativo = el „a quién“ (objeto indirecto). Artículos: dem (m), der (f), dem (n), den + -n (plural). Verbos que siempre llevan dativo: helfen, danken, gefallen, gehören, antworten, gratulieren, passen, schmecken.",
+"explEn":"Dative = the „to whom“ (indirect object). Articles: dem (m), der (f), dem (n), den + -n (plural). Verbs that always take dative: helfen, danken, gefallen, gehören, antworten, gratulieren, passen, schmecken.",
+"drills":[
+{"q":"Ich helfe ___ Kollegen. (der Kollege)","a":["dem"],"whyEs":"helfen + Dat. Kollege es n-Deklination: dem Kollegen.","whyEn":"helfen + dative. Kollege is a weak noun: dem Kollegen."},
+{"q":"Das Design gefällt ___ Kundin sehr.","a":["der"],"whyEs":"gefallen + Dat; femenino → der.","whyEn":"gefallen + dative; feminine → der."},
+{"q":"Wir danken ___ Teilnehmern. (die Teilnehmer, Pl.)","a":["den"],"whyEs":"Dativo plural: den + -n (den Teilnehmern).","whyEn":"Dative plural: den + -n (den Teilnehmern)."}
+]},
+{"id":"g-wechsel","lvl":"A2","de":"Wechselpräpositionen: wo? oder wohin?","es":"Preposiciones de dos casos: ¿dónde o adónde?","en":"Two-way prepositions: where or where to?",
+"explEs":"an, auf, hinter, in, neben, über, unter, vor, zwischen: con „wohin?“ (movimiento hacia un lugar) → acusativo; con „wo?“ (ubicación) → dativo. Pareja típica: legen/liegen, stellen/stehen, setzen/sitzen, hängen.",
+"explEn":"an, auf, hinter, in, neben, über, unter, vor, zwischen: „wohin?“ (movement to a place) → accusative; „wo?“ (location) → dative. Typical pairs: legen/liegen, stellen/stehen, setzen/sitzen, hängen.",
+"drills":[
+{"q":"Ich lege das Buch auf ___ Tisch.","a":["den"],"whyEs":"legen → wohin? → acusativo masculino: den.","whyEn":"legen → where to? → accusative masculine: den."},
+{"q":"Das Buch liegt auf ___ Tisch.","a":["dem"],"whyEs":"liegen → wo? → dativo: dem.","whyEn":"liegen → where? → dative: dem."},
+{"q":"Wir hängen das Poster an ___ Wand. (die Wand)","a":["die"],"whyEs":"Movimiento → acusativo femenino: die.","whyEn":"Movement → accusative feminine: die."},
+{"q":"Sie arbeitet in ___ Agentur in Köln.","a":["einer"],"whyEs":"Ubicación → dativo femenino indefinido: einer.","whyEn":"Location → dative feminine indefinite: einer."}
+]},
+{"id":"g-nebensatz","lvl":"A2","de":"Nebensätze: Verb am Ende","es":"Subordinadas: verbo al final","en":"Subordinate clauses: verb at the end",
+"explEs":"Tras weil, dass, wenn, ob, obwohl, als, damit… el verbo conjugado va AL FINAL. Si la subordinada va primero, la principal empieza por el verbo: „Weil es regnet, bleibe ich zu Hause.“",
+"explEn":"After weil, dass, wenn, ob, obwohl, als, damit… the conjugated verb goes to the END. If the subordinate clause comes first, the main clause starts with its verb: „Weil es regnet, bleibe ich zu Hause.“",
+"drills":[
+{"q":"Ich bleibe zu Hause, weil ich krank ___.","a":["bin"],"whyEs":"weil → verbo al final.","whyEn":"weil → verb to the end."},
+{"q":"Ich weiß nicht, ob er morgen ___ (kommen).","a":["kommt"],"whyEs":"ob → verbo conjugado al final.","whyEn":"ob → conjugated verb last."},
+{"q":"Wenn ich Zeit habe, ___ ich dich an. (anrufen)","a":["rufe"],"whyEs":"Subordinada en posición 1 → la principal empieza con el verbo: rufe … an.","whyEn":"Subordinate clause in position 1 → main clause starts with the verb: rufe … an."},
+{"q":"Sie sagt, dass sie die Datei schon ___ hat. (schicken)","a":["geschickt"],"whyEs":"En subordinada: participio + auxiliar al final.","whyEn":"In subordinate clauses: participle + auxiliary at the end."}
+]},
+{"id":"g-adjektiv","lvl":"B1","de":"Adjektivdeklination","es":"Declinación del adjetivo","en":"Adjective endings",
+"explEs":"Regla práctica: si el artículo ya muestra el caso/género (der, das, dem, den…), el adjetivo lleva -e o -en. Si no hay artículo o el artículo „no dice nada“ (ein, mein, kein en nominativo masc./neutro), el adjetivo toma la terminación fuerte: ein neuer Laptop, ein neues Logo.",
+"explEn":"Rule of thumb: if the article already shows case/gender (der, das, dem, den…), the adjective takes -e or -en. If there's no article, or the article „says nothing“ (ein, mein, kein in nom. masc./neuter), the adjective takes the strong ending: ein neuer Laptop, ein neues Logo.",
+"drills":[
+{"q":"Das ist ein neu___ Logo.","a":["es","neues"],"whyEs":"ein (neutro, nom.) no muestra el género → -es.","whyEn":"ein (neuter nom.) doesn't show gender → -es."},
+{"q":"Ich arbeite mit dem neu___ Kollegen.","a":["en","neuen"],"whyEs":"Dativo con artículo definido → -en.","whyEn":"Dative with definite article → -en."},
+{"q":"Wir suchen eine erfahren___ Designerin.","a":["e","erfahrene"],"whyEs":"Acusativo femenino (eine) → -e.","whyEn":"Accusative feminine (eine) → -e."},
+{"q":"Frisch___ Kaffee schmeckt am besten.","a":["er","frischer"],"whyEs":"Sin artículo, masculino nominativo → -er.","whyEn":"No article, masculine nominative → -er."}
+]},
+{"id":"g-praeteritum","lvl":"B1","de":"Präteritum","es":"Pretérito (Präteritum)","en":"Simple past (Präteritum)",
+"explEs":"En textos escritos y con sein, haben y los modales se usa el Präteritum. Regulares: -te (machte, arbeitete). Irregulares: cambio de vocal sin -te (ging, kam, fuhr). 1.ª y 3.ª persona singular sin terminación: ich/er ging.",
+"explEn":"Written texts, and sein, haben and the modals, use Präteritum. Regular verbs: -te (machte, arbeitete). Irregular: vowel change, no -te (ging, kam, fuhr). 1st and 3rd person singular have no ending: ich/er ging.",
+"drills":[
+{"q":"Gestern ___ ich keine Zeit. (haben)","a":["hatte"],"whyEs":"haben → hatte.","whyEn":"haben → hatte."},
+{"q":"Als Kind ___ sie Pilotin werden. (wollen)","a":["wollte"],"whyEs":"Modal en pasado → Präteritum: wollte.","whyEn":"Modals in the past → Präteritum: wollte."},
+{"q":"Der Zug ___ pünktlich ab. (fahren)","a":["fuhr"],"whyEs":"fahren – fuhr – gefahren.","whyEn":"fahren – fuhr – gefahren."}
+]},
+{"id":"g-relativ","lvl":"B1","de":"Relativsätze","es":"Oraciones de relativo","en":"Relative clauses",
+"explEs":"El pronombre relativo toma género y número del sustantivo, pero el CASO de su función dentro de la relativa. Formas = artículo definido, salvo dativo plural (denen) y genitivo (dessen, deren). Verbo al final.",
+"explEn":"The relative pronoun takes gender and number from the noun, but its CASE from its role inside the relative clause. Forms = definite article, except dative plural (denen) and genitive (dessen, deren). Verb goes last.",
+"drills":[
+{"q":"Das ist der Kunde, ___ ich gestern angerufen habe.","a":["den"],"whyEs":"anrufen + Akk → den.","whyEn":"anrufen + accusative → den."},
+{"q":"Die Kollegin, ___ ich helfe, ist neu.","a":["der"],"whyEs":"helfen + Dat, femenino → der.","whyEn":"helfen + dative, feminine → der."},
+{"q":"Das sind die Nutzer, mit ___ wir getestet haben.","a":["denen"],"whyEs":"mit + Dat plural → denen.","whyEn":"mit + dative plural → denen."},
+{"q":"Die Agentur, ___ Website ich gestaltet habe, wächst.","a":["deren"],"whyEs":"Genitivo femenino (cuya) → deren.","whyEn":"Genitive feminine (whose) → deren."}
+]},
+{"id":"g-konj2","lvl":"B1","de":"Konjunktiv II: würde, hätte, wäre","es":"Konjunktiv II: würde, hätte, wäre","en":"Konjunktiv II: würde, hätte, wäre",
+"explEs":"Para deseos, hipótesis y cortesía. Casi todos los verbos: würde + infinitivo. Pero sein → wäre, haben → hätte, y los modales → könnte, müsste, dürfte, sollte. Pasado: hätte/wäre + participio.",
+"explEn":"For wishes, hypotheticals and politeness. Most verbs: würde + infinitive. But sein → wäre, haben → hätte, and modals → könnte, müsste, dürfte, sollte. Past: hätte/wäre + participle.",
+"drills":[
+{"q":"Wenn ich mehr Zeit ___, würde ich Italienisch lernen.","a":["hätte"],"whyEs":"haben → hätte.","whyEn":"haben → hätte."},
+{"q":"___ Sie mir bitte helfen? (können, höflich)","a":["Könnten","könnten"],"whyEs":"Cortesía con modal: könnten.","whyEn":"Polite request with modal: könnten."},
+{"q":"Wenn ich du ___, würde ich die Stelle nehmen.","a":["wäre"],"whyEs":"sein → wäre.","whyEn":"sein → wäre."},
+{"q":"Ich ___ gern früher gekommen. (sein, Vergangenheit)","a":["wäre"],"whyEs":"kommen usa sein → wäre … gekommen.","whyEn":"kommen takes sein → wäre … gekommen."}
+]},
+{"id":"g-passiv","lvl":"B1","de":"Passiv Präsens und Präteritum","es":"Voz pasiva","en":"Passive voice",
+"explEs":"werden + participio. Presente: Das Design wird getestet. Pasado: wurde getestet. Perfekt: ist getestet worden (¡worden, sin ge-!). El agente con „von + Dat“.",
+"explEn":"werden + participle. Present: Das Design wird getestet. Past: wurde getestet. Perfect: ist getestet worden (worden, no ge-!). The agent with „von + dative“.",
+"drills":[
+{"q":"Die App ___ gerade getestet.","a":["wird"],"whyEs":"Pasiva presente: wird + participio.","whyEn":"Present passive: wird + participle."},
+{"q":"Das Logo ___ 2019 entworfen.","a":["wurde"],"whyEs":"Pasiva pasado: wurde.","whyEn":"Past passive: wurde."},
+{"q":"Der Fehler ist schon behoben ___.","a":["worden"],"whyEs":"Pasiva Perfekt: ist … worden.","whyEn":"Passive perfect: ist … worden."}
+]},
+{"id":"g-umzu","lvl":"B1","de":"um … zu / damit","es":"um … zu / damit (finalidad)","en":"um … zu / damit (purpose)",
+"explEs":"Mismo sujeto en ambas frases → um … zu + infinitivo. Sujetos distintos → damit + verbo al final.",
+"explEn":"Same subject in both clauses → um … zu + infinitive. Different subjects → damit + verb at the end.",
+"drills":[
+{"q":"Ich lerne Deutsch, ___ in Berlin zu arbeiten.","a":["um"],"whyEs":"Mismo sujeto (ich) → um … zu.","whyEn":"Same subject (ich) → um … zu."},
+{"q":"Ich erkläre es dir, ___ du es verstehst.","a":["damit"],"whyEs":"Sujetos distintos → damit.","whyEn":"Different subjects → damit."}
+]},
+{"id":"g-verbpraep","lvl":"B2","de":"Verben mit Präpositionen, da- und wo-","es":"Verbos con preposición, da- y wo-","en":"Verbs with prepositions, da- and wo-",
+"explEs":"Muchos verbos fijan una preposición (warten auf + Akk, sich interessieren für, denken an, teilnehmen an + Dat). Para cosas: preguntas con wo(r)- (Worauf wartest du?) y referencias con da(r)- (Ich warte darauf). Para personas: preposición + pronombre (Auf wen? Auf ihn).",
+"explEn":"Many verbs fix a preposition (warten auf + acc., sich interessieren für, denken an, teilnehmen an + dat.). For things: questions with wo(r)- (Worauf wartest du?) and references with da(r)- (Ich warte darauf). For people: preposition + pronoun (Auf wen? Auf ihn).",
+"drills":[
+{"q":"Ich interessiere mich ___ Typografie.","a":["für"],"whyEs":"sich interessieren für + Akk.","whyEn":"sich interessieren für + accusative."},
+{"q":"___ denkst du? – An das Meeting morgen.","a":["Woran","woran"],"whyEs":"denken an + cosa → woran.","whyEn":"denken an + thing → woran."},
+{"q":"Hast du an das Feedback gedacht? – Ja, ich habe ___ gedacht.","a":["daran"],"whyEs":"Cosa → da(r) + an = daran.","whyEn":"Thing → da(r) + an = daran."},
+{"q":"Wir nehmen ___ Workshop teil. (an + der Workshop)","a":["am","an dem"],"whyEs":"teilnehmen an + Dat → am (an dem).","whyEn":"teilnehmen an + dative → am (an dem)."}
+]},
+{"id":"g-genitiv","lvl":"B2","de":"Genitiv und Präpositionen mit Genitiv","es":"Genitivo y preposiciones con genitivo","en":"Genitive and genitive prepositions",
+"explEs":"Artículos: des (+ -s/-es en m/n), der (f y plural). Preposiciones frecuentes en lenguaje formal: wegen, während, trotz, aufgrund, innerhalb, außerhalb, anstatt.",
+"explEn":"Articles: des (+ -s/-es on masc./neuter nouns), der (fem. and plural). Common prepositions in formal language: wegen, während, trotz, aufgrund, innerhalb, außerhalb, anstatt.",
+"drills":[
+{"q":"Trotz ___ Regens gehen wir raus. (der Regen)","a":["des"],"whyEs":"trotz + Gen, masculino → des Regens.","whyEn":"trotz + genitive, masculine → des Regens."},
+{"q":"Innerhalb ___ Woche bekommen Sie eine Antwort.","a":["einer"],"whyEs":"innerhalb + Gen, femenino indefinido → einer.","whyEn":"innerhalb + genitive, feminine indefinite → einer."},
+{"q":"Das ist der Laptop ___ Chefs.","a":["des"],"whyEs":"Posesión → genitivo masculino: des Chefs.","whyEn":"Possession → masculine genitive: des Chefs."}
+]},
+{"id":"g-konj1","lvl":"B2","de":"Konjunktiv I: indirekte Rede","es":"Konjunktiv I: estilo indirecto","en":"Konjunktiv I: reported speech",
+"explEs":"En noticias y textos formales se reproduce lo dicho con Konjunktiv I: raíz + -e en 3.ª persona (er habe, sie komme, es sei). Si coincide con el indicativo, se usa Konjunktiv II (sie hätten).",
+"explEn":"News and formal texts report speech with Konjunktiv I: stem + -e in 3rd person (er habe, sie komme, es sei). If it looks like the indicative, use Konjunktiv II instead (sie hätten).",
+"drills":[
+{"q":"Der Chef sagt, das Projekt ___ fast fertig. (sein)","a":["sei"],"whyEs":"sein → sei.","whyEn":"sein → sei."},
+{"q":"Sie erklärte, sie ___ keine Zeit. (haben)","a":["habe"],"whyEs":"3.ª persona: habe.","whyEn":"3rd person: habe."},
+{"q":"Die Nutzer sagten, sie ___ den Button nicht gefunden. (haben, Plural)","a":["hätten"],"whyEs":"„sie haben“ = indicativo → se sustituye por hätten.","whyEn":"„sie haben“ = same as indicative → replaced by hätten."}
+]},
+{"id":"g-passivmodal","lvl":"B2","de":"Passiv mit Modalverben und Passiversatz","es":"Pasiva con modales y alternativas","en":"Passive with modals and alternatives",
+"explEs":"Modal + participio + werden: Das muss geändert werden. Alternativas frecuentes: „sich lassen“ (Das lässt sich ändern = se puede cambiar), „sein + zu“ (Das ist zu ändern = hay que cambiarlo), adjetivos en -bar (änderbar).",
+"explEn":"Modal + participle + werden: Das muss geändert werden. Common alternatives: „sich lassen“ (Das lässt sich ändern = it can be changed), „sein + zu“ (Das ist zu ändern = it must be changed), -bar adjectives (änderbar).",
+"drills":[
+{"q":"Der Fehler muss sofort behoben ___.","a":["werden"],"whyEs":"Modal + participio + werden.","whyEn":"Modal + participle + werden."},
+{"q":"Das Problem ___ sich leicht lösen.","a":["lässt"],"whyEs":"sich lassen + inf. = se puede.","whyEn":"sich lassen + inf. = can be done."},
+{"q":"Die Datei ist bis Freitag ab___. (abgeben, „muss abgegeben werden“)","a":["zugeben","abzugeben"],"whyEs":"sein + zu: ist abzugeben (separable: ab-zu-geben).","whyEn":"sein + zu: ist abzugeben (separable: ab-zu-geben)."}
+]},
+{"id":"g-doppelkonn","lvl":"B2","de":"Doppelkonnektoren","es":"Conectores dobles","en":"Two-part connectors",
+"explEs":"entweder … oder (o… o), weder … noch (ni… ni), sowohl … als auch (tanto… como), nicht nur … sondern auch (no solo… sino también), je … desto (cuanto más… más: je + verbo al final, desto + verbo en 2.ª).",
+"explEn":"entweder … oder (either… or), weder … noch (neither… nor), sowohl … als auch (both… and), nicht nur … sondern auch (not only… but also), je … desto (the more… the more: je + verb last, desto + inverted verb).",
+"drills":[
+{"q":"Ich habe ___ Zeit noch Lust.","a":["weder"],"whyEs":"ni… ni = weder … noch.","whyEn":"neither… nor = weder … noch."},
+{"q":"Je mehr ich übe, ___ sicherer werde ich.","a":["desto","umso"],"whyEs":"je … desto/umso.","whyEn":"je … desto/umso."},
+{"q":"Sie macht ___ UX als auch Grafikdesign.","a":["sowohl"],"whyEs":"sowohl … als auch.","whyEn":"sowohl … als auch."}
+]},
+{"id":"g-partizip","lvl":"C1","de":"Partizipien als Adjektiv (Partizipialattribute)","es":"Participios como adjetivo","en":"Participles as adjectives",
+"explEs":"Partizip I (inf. + d) = activo y simultáneo: die steigenden Kosten. Partizip II = pasivo/terminado: das überarbeitete Design. En C1 se usan para condensar relativas: „die von uns getesteten Prototypen“ = los prototipos que hemos probado.",
+"explEn":"Partizip I (inf. + d) = active, ongoing: die steigenden Kosten. Partizip II = passive/completed: das überarbeitete Design. At C1 they compress relative clauses: „die von uns getesteten Prototypen“ = the prototypes we tested.",
+"drills":[
+{"q":"die ___ Preise (Preise, die steigen)","a":["steigenden"],"whyEs":"Activo, simultáneo → Partizip I + terminación: steigenden.","whyEn":"Active, ongoing → Partizip I + ending: steigenden."},
+{"q":"das gestern ___ Konzept (Konzept, das gestern präsentiert wurde)","a":["präsentierte"],"whyEs":"Pasivo, terminado → Partizip II + -e.","whyEn":"Passive, completed → Partizip II + -e."},
+{"q":"ein gut ___ Team (ein Team, das gut funktioniert)","a":["funktionierendes"],"whyEs":"Partizip I, neutro tras „ein“ → -es.","whyEn":"Partizip I, neuter after „ein“ → -es."}
+]},
+{"id":"g-nominal","lvl":"C1","de":"Nominalisierung","es":"Nominalización","en":"Nominalisation",
+"explEs":"El alemán formal convierte verbos en sustantivos: entwickeln → die Entwicklung; „Nachdem wir getestet hatten“ → „Nach dem Testen / Nach den Tests“. Conectores ↔ preposiciones: weil → wegen, obwohl → trotz, wenn → bei, bevor → vor, während → während.",
+"explEn":"Formal German turns verbs into nouns: entwickeln → die Entwicklung; „Nachdem wir getestet hatten“ → „Nach dem Testen / Nach den Tests“. Connectors ↔ prepositions: weil → wegen, obwohl → trotz, wenn → bei, bevor → vor, während → während.",
+"drills":[
+{"q":"Weil es regnete … → ___ des Regens …","a":["Wegen","wegen"],"whyEs":"weil → wegen + Gen.","whyEn":"weil → wegen + genitive."},
+{"q":"Obwohl er krank war … → ___ seiner Krankheit …","a":["Trotz","trotz"],"whyEs":"obwohl → trotz + Gen.","whyEn":"obwohl → trotz + genitive."},
+{"q":"Bevor das Projekt beginnt … → ___ Projektbeginn …","a":["Vor","vor","vor dem","Vor dem"],"whyEs":"bevor → vor + Dat.","whyEn":"bevor → vor + dative."},
+{"q":"die Website gestalten → die ___ der Website","a":["Gestaltung"],"whyEs":"gestalten → die Gestaltung (+ung, femenino).","whyEn":"gestalten → die Gestaltung (+ung, feminine)."}
+]},
+{"id":"g-fvg","lvl":"C1","de":"Funktionsverbgefüge","es":"Construcciones con verbo funcional","en":"Noun-verb collocations",
+"explEs":"Sustantivo + verbo „vacío“ que reemplazan un verbo simple, típicos en registro formal: eine Entscheidung treffen (entscheiden), in Frage kommen, zur Verfügung stellen, Kritik üben (kritisieren), in Kraft treten, Rücksicht nehmen auf.",
+"explEn":"Noun + „light“ verb replacing a simple verb, typical of formal register: eine Entscheidung treffen (entscheiden), in Frage kommen, zur Verfügung stellen, Kritik üben (kritisieren), in Kraft treten, Rücksicht nehmen auf.",
+"drills":[
+{"q":"Wir müssen bis Montag eine Entscheidung ___.","a":["treffen"],"whyEs":"eine Entscheidung treffen.","whyEn":"eine Entscheidung treffen."},
+{"q":"Die Firma stellt uns Laptops zur ___.","a":["Verfügung"],"whyEs":"zur Verfügung stellen = proporcionar.","whyEn":"zur Verfügung stellen = to provide."},
+{"q":"Das neue Gesetz tritt im Juni in ___.","a":["Kraft"],"whyEs":"in Kraft treten = entrar en vigor.","whyEn":"in Kraft treten = to come into force."}
+]},
+{"id":"g-modalsubj","lvl":"C1","de":"Modalverben für Vermutungen","es":"Modales para suposiciones","en":"Modals for assumptions",
+"explEs":"Los modales expresan grado de certeza: muss (casi seguro) > dürfte (probable) > könnte (posible). Pasado: Modal + participio + haben/sein: „Er muss den Zug verpasst haben.“ Y „soll“ = se dice que; „will“ = afirma (dudoso).",
+"explEn":"Modals express certainty: muss (almost certain) > dürfte (probable) > könnte (possible). Past: modal + participle + haben/sein: „Er muss den Zug verpasst haben.“ Also „soll“ = reportedly; „will“ = claims (doubtful).",
+"drills":[
+{"q":"Das Licht ist an. Sie ___ zu Hause sein. (casi seguro / almost certain)","a":["muss"],"whyEs":"Certeza alta → muss.","whyEn":"High certainty → muss."},
+{"q":"Er ist nicht da. Er ___ den Bus verpasst haben. (probable / probable)","a":["dürfte"],"whyEs":"Probable → dürfte.","whyEn":"Probable → dürfte."},
+{"q":"Die Agentur ___ 200 Mitarbeitende haben. (se dice que / reportedly)","a":["soll"],"whyEs":"Rumor/información ajena → soll.","whyEn":"Hearsay → soll."}
+]}
+]}
