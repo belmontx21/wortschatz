@@ -155,3 +155,29 @@ hr { border: 0; border-top: 1px solid var(--line); width: 100%; }
 /* iOS: never let inputs be smaller than 16px (avoids zoom), and make sure taps reach them */
 input, select, textarea { font-size: max(16px, 1em); touch-action: manipulation; }
 .actions { pointer-events: none; } .actions > * { pointer-events: auto; }
+
+/* last class recap */
+.recap-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: color-mix(in srgb, var(--gold) 16%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  border-radius: var(--radius); padding: 14px 16px; margin: 0 0 14px; }
+.recap-card > div:first-child { display: flex; flex-direction: column; } .recap-card span { color: var(--muted); font-size: 14px; }
+.recap-card.done-r { background: var(--card); border-color: var(--line); }
+.rbtns { display: flex; gap: 8px; }
+.recap-head { display: flex; justify-content: space-between; color: var(--muted); font-size: 15px; margin: 4px 2px 0; }
+.mc { display: grid; gap: 10px; margin-top: 18px; }
+.mc button { text-align: left; padding: 14px; font-size: 17px; border-width: 1.5px; }
+.mc button.good { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--card)); }
+.mc button.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--card)); }
+.mc button:disabled { opacity: 1; }
+.missed { list-style: none; padding: 0; margin: 0; } .missed li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+
+.rate.two { grid-template-columns: 1fr 1fr; }
+.small-chip { font-size: 12px !important; padding: 4px 10px !important; }
+#practiseList { margin: 4px 0 8px; font-size: 16px; padding: 12px; }
+.link-row { display: flex; justify-content: space-between; align-items: center; background: var(--card); border-radius: var(--radius);
+  padding: 14px 16px; margin-top: 14px; color: var(--fg); text-decoration: none; font-weight: 600; box-shadow: var(--shadow); }
+.link-row span { color: var(--muted); font-size: 22px; }
+.lesson { background: var(--card); border-radius: var(--radius); padding: 14px 16px; margin: 10px 0; box-shadow: var(--shadow); }
+.lh { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; } .lh .chip { margin: 0; }
+.lw { font-size: 15px; line-height: 1.6; } .lg { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.lesson .rbtns { margin-top: 10px; } .lesson .rbtns button { flex: 1; }

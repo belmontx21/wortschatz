@@ -26,6 +26,15 @@ const T = {
     progress:'Progreso por mazo', saved:'Guardado', intervalNow:'<1 min', d:'d', mo:'m', y:'a',
     phrase:'Expresión', verb:'verbo', noun:'sustantivo', adj:'adjetivo', adv:'adverbio', conjw:'conjunción', prep:'preposición',
     persistWarn:'Consejo: exporta una copia de seguridad de vez en cuando.',
+    practiceMode:'Práctica', practiceAgain:'mostrar otra vez', gotIt:'Lo sé', practiceDone:'¡Práctica terminada!',
+    practiseThese:'Practicar estas', allTopics:'Todos los temas', pastLessons:'Lecciones anteriores', noLessons:'Aquí aparecerán tus días de estudio.',
+    pastLessonsHint:'Haz el quiz de cualquier día o vuelve a estudiarlo en modo práctica (no cambia tu calendario de repasos).',
+    quizLbl:'Quiz', studyAgain:'Estudiar otra vez', todayLbl:'hoy',
+    recapTitle:'Repaso de la última clase', recapItems:'elementos', recapStart:'Empezar repaso', recapSkip:'Omitir', recapRedo:'Repetir',
+    recapScore:'Resultado', recapQMeaning:'¿Qué significa?', recapQReverse:'¿Cómo se dice en alemán?',
+    recapQGender:'¿Qué artículo lleva?', recapQAux:'Perfekt: ¿hat o ist?', recapNext:'Siguiente', recapFinish:'Ver resultado',
+    recapGreat:'¡Excelente! Tu última lección se quedó.', recapGood:'Bien: algunos elementos necesitan otra pasada.', recapWeak:'Esta lección necesita más trabajo: lo que fallaste vuelve a los repasos de hoy.',
+    recapMissed:'Para repasar', recapRequeued:'Se han programado de nuevo para hoy.',
     noSound:'Sin sonido: revisa que el iPhone no esté en modo silencio (interruptor lateral) y que el volumen esté alto.',
     noSpeech:'Este navegador no puede leer en voz alta. Abre la app en Safari.'
   },
@@ -51,6 +60,15 @@ const T = {
     progress:'Progress by deck', saved:'Saved', intervalNow:'<1 min', d:'d', mo:'mo', y:'y',
     phrase:'Phrase', verb:'verb', noun:'noun', adj:'adjective', adv:'adverb', conjw:'conjunction', prep:'preposition',
     persistWarn:'Tip: export a backup now and then.',
+    practiceMode:'Practice', practiceAgain:'show again', gotIt:'Got it', practiceDone:'Practice complete!',
+    practiseThese:'Practise these', allTopics:'All topics', pastLessons:'Past lessons', noLessons:'Your study days will appear here.',
+    pastLessonsHint:'Quiz yourself on any day, or study it again in practice mode (your review schedule isn\'t changed).',
+    quizLbl:'Quiz', studyAgain:'Study again', todayLbl:'today',
+    recapTitle:'Last class recap', recapItems:'items', recapStart:'Start recap', recapSkip:'Skip', recapRedo:'Redo',
+    recapScore:'Score', recapQMeaning:'What does it mean?', recapQReverse:'How do you say it in German?',
+    recapQGender:'Which article?', recapQAux:'Perfekt: hat or ist?', recapNext:'Next', recapFinish:'See results',
+    recapGreat:'Excellent – your last lesson stuck.', recapGood:'Good – a few items need another pass.', recapWeak:'This lesson needs more work – the missed items are back in today\'s reviews.',
+    recapMissed:'To review', recapRequeued:'These are scheduled again for today.',
     noSound:'No sound: check the iPhone isn\'t in silent mode (side switch / Action button) and the volume is up.',
     noSpeech:'This browser can\'t speak. Open the app in Safari.'
   }
@@ -96,7 +114,8 @@ const defaultState = () => ({
   settings: { ui: 'en', newPerDay: 15, grammarPerDay: 5, decks: { core: true, beruf: true, design: true, redemittel: true },
               voice: '', rate: 0.9, autoplay: true },
   daily: { date: '', newDone: 0, grammarDone: 0, reviews: 0 },
-  streak: { last: '', count: 0 }
+  streak: { last: '', count: 0 },
+  history: {}, recaps: {}
 });
 
 /* ---------------- FSRS-4.5 scheduler ---------------- */
@@ -423,18 +442,22 @@ function viewHome() {
       <div><b>${newAvail}</b><span>${t('newToday')}</span></div>
       <div><b>${learned}</b><span>${t('learned')}</span></div>
     </section>
+    ${recapBanner()}
     <button class="primary big" id="go" ${queue.length ? '' : 'disabled'}>${t('start')} · ${queue.length}</button>
     ${queue.length ? '' : `<p class="muted center">${t('nothing')}</p>`}
     <section class="card-lite"><h3>${t('progress')}</h3>${deckRows}
       <div class="deckrow"><div class="dn">${t('navGrammar')}</div><div class="bar"><i style="width:${Math.round(100 * gSeen / gTotal)}%"></i></div><div class="dc">${gSeen}/${gTotal}</div></div>
     </section>
+    <a class="link-row" href="#lessons">📅 ${t('pastLessons')}<span>›</span></a>
     <p class="muted center small"><a href="#guide">${t('guide')}</a></p>`;
   $('#go')?.addEventListener('click', () => { Q = { list: buildQueue(), done: 0 }; Q.total = Q.list.length; location.hash = '#study'; });
+  $('#recapGo')?.addEventListener('click', () => { R = null; location.hash = '#recap'; });
+  $('#recapSkip')?.addEventListener('click', () => { S.recaps[today()] = { skipped: true }; save(); viewHome(); });
 }
 
 function viewStudy() {
   if (!Q || !Q.list.length) {
-    if (Q && Q.done) { view().innerHTML = `<div class="done"><div class="emoji">🎉</div><h2>${t('sessionDone')}</h2><p>${Q.done} ${t('reviewed')}</p><a class="primary" href="#home">${t('backHome')}</a></div>`; Q = null; return; }
+    if (Q && Q.done) { view().innerHTML = `<div class="done"><div class="emoji">${Q.cram ? '💪' : '🎉'}</div><h2>${Q.cram ? t('practiceDone') : t('sessionDone')}</h2>${Q.label ? `<p class="muted">${esc(Q.label)}</p>` : ''}<p>${Q.done} ${t('reviewed')}</p><a class="primary" href="#home">${t('backHome')}</a></div>`; Q = null; return; }
     Q = { list: buildQueue(), done: 0 }; Q.total = Q.list.length;
     if (!Q.list.length) { view().innerHTML = `<p class="muted center pad">${t('nothing')}</p>`; Q = null; return; }
   }
@@ -447,7 +470,7 @@ function renderCard(id) {
   const rec = S.cards[id];
   const pct = Q.total ? Math.round(100 * Q.done / (Q.done + Q.list.length)) : 0;
   let front = '', back = '', input = null, answers = [], art = false, autoSay = null;
-  const kindChip = `<span class="chip">${t('kind_' + c.kind)}</span>`;
+  const kindChip = `${Q.cram ? `<span class="chip on">${t('practiceMode')}</span>` : ''}<span class="chip">${t('kind_' + c.kind)}</span>`;
 
   if (c.kind === 'g') {
     const d = c.drill; const ui = S.settings.ui;
@@ -502,6 +525,12 @@ function renderCard(id) {
   const showRating = (suggest) => {
     $('#back').hidden = false;
     const now = Date.now(); const p = previews(rec, now);
+    if (Q.cram) {
+      $('#actions').innerHTML = `<div class="rate two"><button class="r1 ${suggest === 1 ? 'sug' : ''}" data-ok="0"><b>${t('again')}</b><small>${t('practiceAgain')}</small></button><button class="r3 ${suggest && suggest > 1 ? 'sug' : ''}" data-ok="1"><b>${t('gotIt')}</b><small>${t('practiceMode')}</small></button></div>`;
+      $('#actions').querySelectorAll('button').forEach(b => b.addEventListener('click', () => cramAnswer(id, b.dataset.ok === '1')));
+      $('#back').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
     const labels = [t('again'), t('hard'), t('good'), t('easy')];
     $('#actions').innerHTML = `<div class="rate">${p.map((x, i) => `<button class="r${i + 1} ${suggest === i + 1 ? 'sug' : ''}" data-g="${i + 1}"><b>${labels[i]}</b><small>${fmtIvl(x)}</small></button>`).join('')}</div>`;
     $('#actions').querySelectorAll('button').forEach(b => b.addEventListener('click', () => answer(id, +b.dataset.g, p[+b.dataset.g - 1])));
@@ -536,11 +565,31 @@ function renderCard(id) {
   }));
 }
 
+function cramAnswer(id, ok) {
+  Q.list.shift();
+  if (!ok) Q.list.splice(Math.min(3, Q.list.length), 0, id); else Q.done++;
+  viewStudy();
+}
+// Start a practice session on any set of cards (doesn't touch the review schedule)
+function startPractice(ids, label) {
+  if (!ids.length) return;
+  Q = { list: shuffle([...new Set(ids)]), done: 0, cram: true, label }; Q.total = Q.list.length;
+  if (location.hash === '#study') viewStudy(); else location.hash = '#study';
+}
+function practiceIdsForWords(wids) {
+  const out = [];
+  for (const wid of wids) { const w = DATA.words[wid]; if (!w) continue;
+    out.push(cardId(wid, 'r')); if (S.cards[cardId(wid, 'r')]) out.push(cardId(wid, 'p')); }
+  return out;
+}
 function answer(id, g, next) {
   const wasNew = !S.cards[id];
   S.cards[id] = next;
   rollDay(); bumpStreak(); S.daily.reviews++;
-  if (wasNew) { if (id.startsWith('g:')) S.daily.grammarDone++; else S.daily.newDone++; }
+  if (wasNew) {
+    if (id.startsWith('g:')) S.daily.grammarDone++; else S.daily.newDone++;
+    const d = today(); (S.history[d] = S.history[d] || []).push(id); // remembered for tomorrow's recap
+  }
   Q.list.shift();
   if (next.st === 'learn') Q.list.splice(Math.min(g === 1 ? 3 : 6, Q.list.length), 0, id); // see it again this session
   else Q.done++;
@@ -551,21 +600,39 @@ function viewBrowse() {
   const decks = Object.keys(DATA.decks);
   view().innerHTML = `<input id="q" class="wide search" type="search" placeholder="${t('search')}">
     <div class="filters"><button class="chip on" data-d="">${t('all')}</button>${decks.map(d => `<button class="chip" data-d="${d}">${esc(deckName(d).split(/[(:]/)[0])}</button>`).join('')}</div>
+    <div class="filters" id="topics"></div>
+    <button class="primary big" id="practiseList"></button>
     <ul class="list" id="list"></ul>`;
-  let deck = '';
+  let deck = '', topic = '', shown = [];
+  const drawTopics = () => {
+    const tps = [...new Set(Object.values(DATA.words).filter(w => !deck || w.deck === deck).map(w => w.topic).filter(Boolean))].sort();
+    if (topic && !tps.includes(topic)) topic = '';
+    $('#topics').innerHTML = `<button class="chip small-chip ${topic ? '' : 'on'}" data-tp="">${t('allTopics')}</button>` + tps.map(x => `<button class="chip small-chip ${x === topic ? 'on' : ''}" data-tp="${x}">#${x}</button>`).join('');
+    $('#topics').querySelectorAll('button').forEach(b => b.onclick = () => { topic = b.dataset.tp; drawTopics(); draw(); });
+  };
   const draw = () => {
     const q = norm($('#q').value);
-    const items = Object.values(DATA.words).filter(w => (!deck || w.deck === deck) &&
+    const items = Object.values(DATA.words).filter(w => (!deck || w.deck === deck) && (!topic || w.topic === topic) &&
       (!q || norm(w.de).includes(q) || norm(w.es).includes(q) || norm(w.en).includes(q)));
+    shown = items;
+    $('#practiseList').textContent = `${t('practiseThese')} · ${Math.min(items.length, 40)}`;
+    $('#practiseList').disabled = !items.length;
     $('#list').innerHTML = items.slice(0, 300).map(w => {
       const c = S.cards[cardId(w.id, 'r')]; const dot = !c ? '' : c.st === 'review' && c.days >= 7 ? 'g' : 'y';
       return `<li data-id="${w.id}"><span class="dot ${dot}"></span><span class="w">${w.art ? `<span class="art ${artClass(w.art)}">${w.art}</span> ` : ''}${esc(w.de)}</span><span class="m">${esc(meaning(w))}</span></li>`;
     }).join('');
   };
   $('#q').addEventListener('input', draw);
-  view().querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
-    view().querySelectorAll('.filters button').forEach(x => x.classList.remove('on')); b.classList.add('on'); deck = b.dataset.d; draw();
+  drawTopics();
+  view().querySelectorAll('.filters:not(#topics) button').forEach(b => b.addEventListener('click', () => {
+    view().querySelectorAll('.filters:not(#topics) button').forEach(x => x.classList.remove('on')); b.classList.add('on'); deck = b.dataset.d; drawTopics(); draw();
   }));
+  $('#practiseList').onclick = () => {
+    // studied words first, then new ones, up to 40
+    const seen = shown.filter(w => S.cards[cardId(w.id, 'r')]), fresh = shown.filter(w => !S.cards[cardId(w.id, 'r')]);
+    const pick = [...shuffle(seen), ...fresh].slice(0, 40).map(w => w.id);
+    startPractice(practiceIdsForWords(pick), [deck && deckName(deck), topic && '#' + topic, $('#q').value].filter(Boolean).join(' · ') || t('all'));
+  };
   $('#list').addEventListener('click', e => { const li = e.target.closest('li'); if (li && !e.target.closest('.spk')) openModal(headword(DATA.words[li.dataset.id]) + details(DATA.words[li.dataset.id])); });
   draw();
 }
@@ -583,7 +650,7 @@ function viewGrammar() {
     const tp = DATA.grammar.find(x => x.id === li.dataset.t);
     openModal(`<h2>${esc(tp[ui])}</h2><p class="muted">${esc(tp.de)} · ${tp.lvl}</p><p>${esc(ui === 'en' ? tp.explEn : tp.explEs)}</p>
       <button class="primary" id="pt">${t('practiceTopic')}</button>`);
-    $('#pt').addEventListener('click', () => { closeModal(); Q = { list: buildQueue(tp.id), done: 0 }; Q.total = Q.list.length; location.hash = '#study'; viewStudy(); });
+    $('#pt').addEventListener('click', () => { closeModal(); startPractice(buildQueue(tp.id), tp[ui]); });
   }));
 }
 
@@ -671,6 +738,154 @@ function viewGuide() {
     <h2>Backups</h2><p>Progress lives only on this device. Use Settings → Export now and then and save it to Files/iCloud.</p></article>`;
 }
 
+
+/* ---------------- last class recap ---------------- */
+// Quizzes the items first learned on the most recent previous study day. Misses go back into today's reviews.
+const dayKey = ts => { const d = new Date(ts); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const parseDay = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+function lastLesson() {
+  const td = today();
+  let days = Object.keys(S.history || {}).filter(d => d !== td && S.history[d].length);
+  // fallback for progress made before this feature existed: group by the day a card was last studied
+  if (!days.length) {
+    const by = {};
+    for (const [id, c] of Object.entries(S.cards)) if (c.last && c.reps <= 3) { const d = dayKey(c.last); if (d !== td) (by[d] = by[d] || []).push(id); }
+    days = Object.keys(by); if (!days.length) return null;
+    days.sort((a, b) => parseDay(b) - parseDay(a)); return { date: days[0], ids: by[days[0]] };
+  }
+  days.sort((a, b) => parseDay(b) - parseDay(a));
+  return { date: days[0], ids: S.history[days[0]] };
+}
+// one quiz item per word / grammar drill
+function recapItems(lesson) {
+  const seen = new Set(), items = [];
+  for (const id of lesson.ids) {
+    const c = parseCard(id); if (!c) continue;
+    const key = c.kind === 'g' ? id : c.w.id; if (seen.has(key)) continue; seen.add(key);
+    items.push(c.kind === 'g' ? { type: 'gap', c, id } : { w: c.w, id: cardId(c.w.id, 'r') });
+  }
+  const pick = shuffle(items).slice(0, 15);
+  pick.forEach(it => { // choose a question type per word, mixing directions
+    if (it.type) return;
+    const opts = ['meaning', 'reverse']; if (it.w.art) opts.push('gender'); if (it.w.pos === 'v' && it.w.pp) opts.push('aux');
+    it.type = opts[Math.floor(Math.random() * opts.length)];
+  });
+  return pick;
+}
+function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function distractors(w, n, field) {
+  const pool = Object.values(DATA.words).filter(x => x.id !== w.id && x.pos === w.pos && field(x) !== field(w));
+  const same = shuffle(pool.filter(x => x.deck === w.deck)); const rest = shuffle(pool.filter(x => x.deck !== w.deck));
+  const out = []; for (const x of [...same, ...rest]) { if (!out.some(o => field(o) === field(x))) out.push(x); if (out.length >= n) break; }
+  return out;
+}
+const fmtDay = k => parseDay(k).toLocaleDateString(S.settings.ui === 'en' ? 'en-GB' : 'es', { weekday: 'long', day: 'numeric', month: 'short' });
+function recapBanner() {
+  const L = lastLesson(); if (!L) return '';
+  const done = S.recaps[today()];
+  if (done && done.skipped) return '';
+  if (done) return `<section class="recap-card done-r"><div><b>${t('recapTitle')}</b><span>${t('recapScore')}: ${done.score}/${done.total} · ${fmtDay(done.from)}</span></div><button id="recapGo">${t('recapRedo')}</button></section>`;
+  const n = new Set(L.ids.map(id => id.startsWith('g:') ? id : id.split(':')[0])).size;
+  return `<section class="recap-card"><div><b>${t('recapTitle')}</b><span>${Math.min(n, 15)} ${t('recapItems')} · ${fmtDay(L.date)}</span></div>
+    <div class="rbtns"><button class="primary" id="recapGo">${t('recapStart')}</button><button id="recapSkip">${t('recapSkip')}</button></div></section>`;
+}
+let R = null, recapDate = null; // R = { from, items, i, score, missed:[] }
+function lessonOn(date) { return S.history[date] && S.history[date].length ? { date, ids: S.history[date] } : null; }
+function viewRecap() {
+  if (!R) {
+    const L = (recapDate && lessonOn(recapDate)) || lastLesson(); recapDate = null;
+    if (!L) { location.hash = '#home'; return; }
+    R = { from: L.date, items: recapItems(L), i: 0, score: 0, missed: [], isLast: L.date === lastLesson()?.date };
+  }
+  if (R.i >= R.items.length) return recapResults();
+  const it = R.items[R.i]; const pct = Math.round(100 * R.i / R.items.length);
+  let q = '', opts = null, correct = null, typed = null;
+  if (it.type === 'gap') {
+    const d = it.c.drill, parts = d.q.split('___');
+    q = `<p class="muted">${esc(it.c.topic[S.settings.ui])}</p><div class="cloze">${esc(parts[0])}<input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${esc(parts[1] || '')}</div>`;
+    typed = d.a;
+  } else {
+    const w = it.w;
+    if (it.type === 'meaning') {
+      q = `<p class="muted">${t('recapQMeaning')}</p>${headword(w)}`;
+      opts = shuffle([w, ...distractors(w, 3, meaning)]).map(x => ({ label: meaning(x), ok: x === w }));
+    } else if (it.type === 'reverse') {
+      q = `<p class="muted">${t('recapQReverse')}</p><div class="prompt">${esc(meaning(w))}</div>`;
+      opts = shuffle([w, ...distractors(w, 3, withArt)]).map(x => ({ label: withArt(x), ok: x === w }));
+    } else if (it.type === 'gender') {
+      q = `<p class="muted">${t('recapQGender')}</p><div class="head big"><span class="lemma">${esc(w.de)}</span></div><div class="muted">${esc(meaning(w))}</div>`;
+      opts = ['der', 'die', 'das'].map(a => ({ label: a, ok: a === w.art }));
+    } else if (it.type === 'aux') {
+      q = `<p class="muted">${t('recapQAux')}</p><div class="prompt">er ___ ${esc(w.refl ? 'sich ' + w.pp : w.pp)}</div><div class="muted">${esc(w.de)} · ${esc(meaning(w))}</div>`;
+      opts = ['hat', 'ist'].map(a => ({ label: a, ok: (a === 'ist') === (w.aux === 'sein') }));
+    }
+  }
+  view().innerHTML = `<div class="recap-head"><b>${t('recapTitle')}</b><span>${R.i + 1}/${R.items.length}</span></div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <article class="flash">${q}
+      ${opts ? `<div class="mc">${opts.map((o, i) => `<button data-i="${i}">${esc(o.label)}</button>`).join('')}</div>` : ''}
+      <div class="result" id="result" hidden></div><div id="more"></div></article>
+    <div class="actions" id="actions">${typed ? `<button class="primary big" id="check">${t('check')}</button>` : ''}</div>`;
+  const finish = (ok, answerText) => {
+    if (ok) R.score++; else R.missed.push(it);
+    $('#result').hidden = false; $('#result').className = 'result ' + (ok ? 'ok' : 'wrong');
+    $('#result').innerHTML = `<b>${ok ? t('correct') : t('wrong')}</b>${ok ? '' : ` · ${t('expected')}: <span class="de">${esc(answerText)}</span>`}`;
+    if (it.w) { $('#more').innerHTML = `<div class="back">${headword(it.w, false)}<div class="meaning">${esc(meaning(it.w))}<span class="other"> · ${esc(otherMeaning(it.w))}</span></div>${it.w.ex ? `<div class="ex"><div class="de">${esc(it.w.ex)} ${spk(it.w.ex)}</div></div>` : ''}</div>`; speak(withArt(it.w)); }
+    else $('#more').innerHTML = `<p class="muted">${esc(S.settings.ui === 'en' ? it.c.drill.whyEn : it.c.drill.whyEs)}</p>`;
+    $('#actions').innerHTML = `<button class="primary big" id="next">${R.i + 1 < R.items.length ? t('recapNext') : t('recapFinish')}</button>`;
+    $('#next').onclick = () => { R.i++; viewRecap(); };
+  };
+  if (opts) view().querySelectorAll('.mc button').forEach(b => b.addEventListener('click', () => {
+    const o = opts[+b.dataset.i]; const right = opts.find(x => x.ok);
+    view().querySelectorAll('.mc button').forEach((x, i) => { x.disabled = true; if (opts[i].ok) x.classList.add('good'); });
+    if (!o.ok) b.classList.add('bad');
+    finish(o.ok, right.label);
+  }));
+  if (typed) {
+    $('#check').onclick = () => { const j = judge($('#ans').value, typed); $('#ans').readOnly = true; $('#ans').classList.add(j === 'ok' ? 'good' : 'bad'); finish(j === 'ok', typed[0]); };
+    $('#ans').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#check')?.click(); } });
+  }
+}
+function viewLessons() {
+  const days = Object.keys(S.history || {}).filter(d => S.history[d].length).sort((a, b) => parseDay(b) - parseDay(a));
+  if (!days.length) { view().innerHTML = `<h2>${t('pastLessons')}</h2><p class="muted">${t('noLessons')}</p>`; return; }
+  view().innerHTML = `<h2>${t('pastLessons')}</h2><p class="muted small">${t('pastLessonsHint')}</p>` + days.map(d => {
+    const ids = S.history[d]; const words = [...new Set(ids.filter(i => !i.startsWith('g:')).map(i => i.split(':')[0]))].map(w => DATA.words[w]).filter(Boolean);
+    const gTopics = [...new Set(ids.filter(i => i.startsWith('g:')).map(i => i.split(':')[1]))].map(id => DATA.grammar.find(x => x.id === id)).filter(Boolean);
+    const log = (S.recapLog || {})[d];
+    return `<section class="lesson"><div class="lh"><b>${esc(fmtDay(d))}</b>${d === today() ? `<span class="chip">${t('todayLbl')}</span>` : ''}${log ? `<span class="chip">${t('recapScore')} ${log.score}/${log.total}</span>` : ''}</div>
+      <div class="lw">${words.slice(0, 14).map(w => `${w.art ? `<span class="art ${artClass(w.art)}">${w.art}</span> ` : ''}${esc(w.de)}`).join(' · ')}${words.length > 14 ? ` <span class="muted">+${words.length - 14}</span>` : ''}</div>
+      ${gTopics.length ? `<div class="lg">§ ${gTopics.map(x => esc(x[S.settings.ui])).join(' · ')}</div>` : ''}
+      <div class="rbtns"><button data-quiz="${d}">${t('quizLbl')}</button><button class="primary" data-study="${d}">${t('studyAgain')}</button></div></section>`;
+  }).join('');
+  view().querySelectorAll('[data-quiz]').forEach(b => b.onclick = () => { R = null; recapDate = b.dataset.quiz; location.hash = '#recap'; });
+  view().querySelectorAll('[data-study]').forEach(b => b.onclick = () => {
+    const ids = S.history[b.dataset.study];
+    const wids = [...new Set(ids.filter(i => !i.startsWith('g:')).map(i => i.split(':')[0]))];
+    startPractice([...practiceIdsForWords(wids), ...ids.filter(i => i.startsWith('g:'))], fmtDay(b.dataset.study));
+  });
+}
+function recapResults() {
+  const now = Date.now();
+  // anything missed goes straight back into learning so it's reviewed today
+  for (const it of R.missed) {
+    const id = it.type === 'gap' ? it.id : it.id;
+    S.cards[id] = schedule(S.cards[id], 1, now);
+  }
+  if (R.isLast) S.recaps[today()] = { from: R.from, score: R.score, total: R.items.length, missed: R.missed.length };
+  (S.recapLog = S.recapLog || {})[R.from] = { score: R.score, total: R.items.length, on: today() };
+  rollDay(); bumpStreak(); save(); renderStreak();
+  const pct = R.items.length ? Math.round(100 * R.score / R.items.length) : 0;
+  const verdict = pct >= 90 ? t('recapGreat') : pct >= 70 ? t('recapGood') : t('recapWeak');
+  view().innerHTML = `<div class="done"><div class="emoji">${pct >= 90 ? '🏆' : pct >= 70 ? '👍' : '🔁'}</div>
+    <h2>${R.score}/${R.items.length} · ${pct}%</h2><p>${verdict}</p>
+    ${R.missed.length ? `<section class="card-lite" style="text-align:left"><h3>${t('recapMissed')}</h3><ul class="missed">${R.missed.map(it => it.w
+      ? `<li><span>${it.w.art ? `<span class="art ${artClass(it.w.art)}">${it.w.art}</span> ` : ''}<b>${esc(it.w.de)}</b></span><span class="muted">${esc(meaning(it.w))}</span></li>`
+      : `<li><span>${esc(it.c.drill.q.replace('___', it.c.drill.a[0]))}</span></li>`).join('')}</ul><p class="hint">${t('recapRequeued')}</p></section>` : ''}
+    <a class="primary big" href="#home" style="margin-top:16px">${t('backHome')}</a></div>`;
+  R = null;
+}
+
 /* ---------------- modal ---------------- */
 function openModal(html) { $('#modalBody').innerHTML = html; $('#modal').hidden = false; }
 function closeModal() { $('#modal').hidden = true; }
@@ -679,8 +894,8 @@ function closeModal() { $('#modal').hidden = true; }
 function route() {
   closeModal();
   const name = (location.hash || '#home').slice(1);
-  const views = { home: viewHome, study: viewStudy, browse: viewBrowse, grammar: viewGrammar, settings: viewSettings, guide: viewGuide };
-  setTab(name === 'guide' ? 'home' : name);
+  const views = { lessons: viewLessons, recap: viewRecap, home: viewHome, study: viewStudy, browse: viewBrowse, grammar: viewGrammar, settings: viewSettings, guide: viewGuide };
+  setTab(['guide', 'recap', 'lessons'].includes(name) ? 'home' : name);
   (views[name] || viewHome)();
   view().scrollTop = 0; window.scrollTo(0, 0);
 }
@@ -689,6 +904,7 @@ function route() {
 (async function boot() {
   await DB.open();
   S = (await DB.get('state')) || defaultState();
+  S.history = S.history || {}; S.recaps = S.recaps || {};
   if ((S.v || 1) < 2) { S.settings = { ...(S.settings || {}), ui: 'en' }; S.v = 2; DB.set('state', S); }
   S.settings = { ...defaultState().settings, ...S.settings, decks: { ...defaultState().settings.decks, ...(S.settings?.decks || {}) } };
   try { await loadData(); } catch (e) { view().innerHTML = `<p class="pad">Could not load data: ${esc(e.message)}</p>`; return; }

@@ -1,5 +1,5 @@
 // Offline support. Network first (always the newest version when online), cache as fallback offline.
-const VERSION = 'wortschatz-v3';
+const VERSION = 'wortschatz-v4';
 const FILES = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
