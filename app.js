@@ -26,8 +26,8 @@ const T = {
     progress:'Progreso por mazo', saved:'Guardado', intervalNow:'<1 min', d:'d', mo:'m', y:'a',
     phrase:'Expresión', verb:'verbo', noun:'sustantivo', adj:'adjetivo', adv:'adverbio', conjw:'conjunción', prep:'preposición',
     persistWarn:'Consejo: exporta una copia de seguridad de vez en cuando.',
-    continueBtn:'Continuar clase', continueToday:'Sesión en curso', unfinishedFrom:'Clase sin terminar del', cardsLeft:'tarjetas pendientes', doneLbl:'hechas',
-    discardBtn:'Descartar clase sin terminar', discardConfirm:'¿Descartar el resto de la clase? Las palabras que no viste volverán en sesiones normales.', unfinishedChip:'sin terminar',
+    continueBtn:'Continuar lección', continueToday:'Sesión en curso', unfinishedTitle:'Lección sin terminar', pickUp:'Retoma donde lo dejaste', cardsLeft:'tarjetas pendientes', doneLbl:'hechas',
+    discardBtn:'Descartar lección sin terminar', discardConfirm:'¿Descartar el resto de la lección? Las palabras que no viste volverán en sesiones normales.', unfinishedChip:'sin terminar',
     practiceMode:'Práctica', practiceAgain:'mostrar otra vez', gotIt:'Lo sé', practiceDone:'¡Práctica terminada!',
     practiseThese:'Practicar estas', allTopics:'Todos los temas', pastLessons:'Lecciones anteriores', noLessons:'Aquí aparecerán tus días de estudio.',
     pastLessonsHint:'Haz el quiz de cualquier día o vuelve a estudiarlo en modo práctica (no cambia tu calendario de repasos).',
@@ -62,8 +62,8 @@ const T = {
     progress:'Progress by deck', saved:'Saved', intervalNow:'<1 min', d:'d', mo:'mo', y:'y',
     phrase:'Phrase', verb:'verb', noun:'noun', adj:'adjective', adv:'adverb', conjw:'conjunction', prep:'preposition',
     persistWarn:'Tip: export a backup now and then.',
-    continueBtn:'Continue class', continueToday:'Session in progress', unfinishedFrom:'Unfinished class from', cardsLeft:'cards left', doneLbl:'done',
-    discardBtn:'Discard unfinished class', discardConfirm:'Discard the rest of the unfinished class? Words you haven\'t seen yet will come back in normal sessions.', unfinishedChip:'unfinished',
+    continueBtn:'Continue lesson', continueToday:'Session in progress', unfinishedTitle:'Unfinished lesson', pickUp:'Pick up where you left off', cardsLeft:'cards left', doneLbl:'done',
+    discardBtn:'Discard unfinished lesson', discardConfirm:'Discard the rest of the unfinished lesson? Words you haven\'t seen yet will come back in normal sessions.', unfinishedChip:'unfinished',
     practiceMode:'Practice', practiceAgain:'show again', gotIt:'Got it', practiceDone:'Practice complete!',
     practiseThese:'Practise these', allTopics:'All topics', pastLessons:'Past lessons', noLessons:'Your study days will appear here.',
     pastLessonsHint:'Quiz yourself on any day, or study it again in practice mode (your review schedule isn\'t changed).',
@@ -452,7 +452,7 @@ function viewHome() {
     </section>
     ${typeof lessonBanner === 'function' ? lessonBanner() : ''}
     ${recapBanner()}
-    ${unfinished ? `<section class="resume"><div><b>${unfinished.day === today() ? t('continueToday') : t('unfinishedFrom') + ' ' + esc(fmtDay(unfinished.day))}</b><span>${unfinished.list.length} ${t('cardsLeft')} · ${unfinished.done} ${t('doneLbl')}</span></div></section>` : ''}
+    ${unfinished ? `<section class="resume"><div><b>${unfinished.day === today() ? t('continueToday') : t('unfinishedTitle')}</b><span>${t('pickUp')} · ${unfinished.list.length} ${t('cardsLeft')}</span></div></section>` : ''}
     <button class="primary big" id="go" ${(unfinished || queue.length) ? '' : 'disabled'}>${unfinished ? `${t('continueBtn')} · ${unfinished.list.length}` : `${t('start')} · ${queue.length}`}</button>
     ${unfinished ? `<button class="linkish" id="discard">${t('discardBtn')}</button>` : ''}
     ${(unfinished || queue.length) ? '' : `<p class="muted center">${t('nothing')}</p>`}
