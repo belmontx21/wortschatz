@@ -9,6 +9,10 @@ A personal German trainer that runs on your iPhone as a home-screen web app. It 
 - **Verbs:** full present-tense table with irregular forms in red, plus Präteritum, Perfekt, and whether they take *sein* or *haben*.
 - **Nouns:** colour-coded gender (der/die/das), genitive, plural, valency (*jmd. hilft jmdm.*), synonyms, antonyms and register.
 
+## Course
+
+`data/course/` holds the lessons (Lektionen). Each lesson has a dialogue or text with audio and translations, grammar sections with tables and typical mistakes, thematic vocabulary, and 15–20 exercises of seven types (gap, multiple choice, sentence building, rewriting, error correction, matching, speaking). Lessons are listed in `data/course/index.json`; finished exercises and words flow into the spaced reviews and the daily recap.
+
 ## Decks
 
 | File | Content |

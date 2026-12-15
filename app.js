@@ -26,6 +26,8 @@ const T = {
     progress:'Progreso por mazo', saved:'Guardado', intervalNow:'<1 min', d:'d', mo:'m', y:'a',
     phrase:'Expresión', verb:'verbo', noun:'sustantivo', adj:'adjetivo', adv:'adverbio', conjw:'conjunción', prep:'preposición',
     persistWarn:'Consejo: exporta una copia de seguridad de vez en cuando.',
+    continueBtn:'Continuar clase', continueToday:'Sesión en curso', unfinishedFrom:'Clase sin terminar del', cardsLeft:'tarjetas pendientes', doneLbl:'hechas',
+    discardBtn:'Descartar clase sin terminar', discardConfirm:'¿Descartar el resto de la clase? Las palabras que no viste volverán en sesiones normales.', unfinishedChip:'sin terminar',
     practiceMode:'Práctica', practiceAgain:'mostrar otra vez', gotIt:'Lo sé', practiceDone:'¡Práctica terminada!',
     practiseThese:'Practicar estas', allTopics:'Todos los temas', pastLessons:'Lecciones anteriores', noLessons:'Aquí aparecerán tus días de estudio.',
     pastLessonsHint:'Haz el quiz de cualquier día o vuelve a estudiarlo en modo práctica (no cambia tu calendario de repasos).',
@@ -60,6 +62,8 @@ const T = {
     progress:'Progress by deck', saved:'Saved', intervalNow:'<1 min', d:'d', mo:'mo', y:'y',
     phrase:'Phrase', verb:'verb', noun:'noun', adj:'adjective', adv:'adverb', conjw:'conjunction', prep:'preposition',
     persistWarn:'Tip: export a backup now and then.',
+    continueBtn:'Continue class', continueToday:'Session in progress', unfinishedFrom:'Unfinished class from', cardsLeft:'cards left', doneLbl:'done',
+    discardBtn:'Discard unfinished class', discardConfirm:'Discard the rest of the unfinished class? Words you haven\'t seen yet will come back in normal sessions.', unfinishedChip:'unfinished',
     practiceMode:'Practice', practiceAgain:'show again', gotIt:'Got it', practiceDone:'Practice complete!',
     practiseThese:'Practise these', allTopics:'All topics', pastLessons:'Past lessons', noLessons:'Your study days will appear here.',
     pastLessonsHint:'Quiz yourself on any day, or study it again in practice mode (your review schedule isn\'t changed).',
@@ -170,6 +174,7 @@ async function loadData() {
     d.words.forEach(w => { w.deck = name; DATA.words[w.id] = w; });
   }
   DATA.grammar = (await fetch(`data/${idx.grammar}.json`).then(r => r.json())).topics;
+  if (typeof loadCourse === 'function') await loadCourse();
 }
 const deckName = n => DATA.decks[n]?.[S.settings.ui === 'en' ? 'nameEn' : 'nameEs'] || n;
 const meaning = w => S.settings.ui === 'en' ? w.en : w.es;
@@ -318,16 +323,17 @@ function renderStreak() {
 // Every word yields several card "kinds". r = recognise, p = produce, l = listen, f = verb forms. Grammar drills = g.
 function kindsFor(w) {
   if (w.pos === 'phrase') return ['r', 'p'];
-  const k = ['r', 'p', 'l']; if (w.pos === 'v' && w.pp) k.push('f'); return k;
+  const k = ['r', 'p', 'l']; if (w.pos === 'v' && w.pp && !w.noForms && !/\//.test(w.prt)) k.push('f'); return k;
 }
 const cardId = (wid, k) => `${wid}:${k}`;
 function parseCard(id) {
+  if (id.startsWith('x:')) { const [, uid, i] = id.split(':'); const u = DATA.unitById?.[uid]; const ex = u?.exercises[+i]; return ex ? { kind: 'x', u, ex, i: +i, id } : null; }
   if (id.startsWith('g:')) { const [, tid, i] = id.split(':'); const topic = DATA.grammar.find(x => x.id === tid); return topic ? { kind: 'g', topic, drill: topic.drills[+i], i: +i, id } : null; }
   const [wid, kind] = id.split(':'); const w = DATA.words[wid]; return w ? { kind, w, id } : null;
 }
 function activeWordIds() {
   // interleave decks so new cards mix topics
-  const lists = Object.keys(DATA.decks).filter(d => S.settings.decks[d] !== false).map(d => DATA.decks[d].words.map(w => w.id));
+  const lists = Object.keys(DATA.decks).filter(d => d !== 'course' && S.settings.decks[d] !== false).map(d => DATA.decks[d].words.map(w => w.id));
   const out = []; const max = Math.max(0, ...lists.map(l => l.length));
   for (let i = 0; i < max; i++) lists.forEach(l => { if (l[i]) out.push(l[i]); });
   return out;
@@ -353,12 +359,13 @@ function buildQueue(onlyTopic) {
   }
   const active = new Set(activeWordIds());
   const dueIds = Object.entries(S.cards)
-    .filter(([id, c]) => c.st !== 'new' && c.due <= now + 60e3 && (id.startsWith('g:') || active.has(id.split(':')[0])) && parseCard(id))
+    .filter(([id, c]) => c.st !== 'new' && c.due <= now + 60e3 && (id.startsWith('g:') || id.startsWith('x:') || active.has(id.split(':')[0]) || DATA.words[id.split(':')[0]]?.deck === 'course') && parseCard(id))
     .sort((a, b) => a[1].due - b[1].due).map(([id]) => id);
   // new: first unlocked siblings (word already recognised), then fresh words
   let newLeft = Math.max(0, S.settings.newPerDay - S.daily.newDone);
   const news = [];
-  for (const wid of active) {
+  const courseWords = (DATA.decks.course?.words || []).map(w => w.id);
+  for (const wid of [...active, ...courseWords]) {
     if (newLeft <= 0) break;
     const w = DATA.words[wid]; const rc = S.cards[cardId(wid, 'r')];
     if (rc && rc.st === 'review') for (const k of kindsFor(w).slice(1)) {
@@ -427,6 +434,7 @@ function setTab(name) {
 function viewHome() {
   rollDay();
   const { due, learned } = counts();
+  const unfinished = S.session && S.session.list && S.session.list.length ? S.session : null;
   const queue = buildQueue();
   const newAvail = queue.filter(id => !S.cards[id]).length;
   const deckRows = Object.keys(DATA.decks).filter(d => S.settings.decks[d] !== false).map(d => {
@@ -442,23 +450,31 @@ function viewHome() {
       <div><b>${newAvail}</b><span>${t('newToday')}</span></div>
       <div><b>${learned}</b><span>${t('learned')}</span></div>
     </section>
+    ${typeof lessonBanner === 'function' ? lessonBanner() : ''}
     ${recapBanner()}
-    <button class="primary big" id="go" ${queue.length ? '' : 'disabled'}>${t('start')} · ${queue.length}</button>
-    ${queue.length ? '' : `<p class="muted center">${t('nothing')}</p>`}
+    ${unfinished ? `<section class="resume"><div><b>${unfinished.day === today() ? t('continueToday') : t('unfinishedFrom') + ' ' + esc(fmtDay(unfinished.day))}</b><span>${unfinished.list.length} ${t('cardsLeft')} · ${unfinished.done} ${t('doneLbl')}</span></div></section>` : ''}
+    <button class="primary big" id="go" ${(unfinished || queue.length) ? '' : 'disabled'}>${unfinished ? `${t('continueBtn')} · ${unfinished.list.length}` : `${t('start')} · ${queue.length}`}</button>
+    ${unfinished ? `<button class="linkish" id="discard">${t('discardBtn')}</button>` : ''}
+    ${(unfinished || queue.length) ? '' : `<p class="muted center">${t('nothing')}</p>`}
     <section class="card-lite"><h3>${t('progress')}</h3>${deckRows}
       <div class="deckrow"><div class="dn">${t('navGrammar')}</div><div class="bar"><i style="width:${Math.round(100 * gSeen / gTotal)}%"></i></div><div class="dc">${gSeen}/${gTotal}</div></div>
     </section>
     <a class="link-row" href="#lessons">📅 ${t('pastLessons')}<span>›</span></a>
     <p class="muted center small"><a href="#guide">${t('guide')}</a></p>`;
-  $('#go')?.addEventListener('click', () => { Q = { list: buildQueue(), done: 0 }; Q.total = Q.list.length; location.hash = '#study'; });
+  $('#go')?.addEventListener('click', () => { if (!resumeSession()) newSession(); location.hash = '#study'; });
+  $('#discard')?.addEventListener('click', () => { if (confirm(t('discardConfirm'))) { S.session = null; save(); viewHome(); } });
   $('#recapGo')?.addEventListener('click', () => { R = null; location.hash = '#recap'; });
   $('#recapSkip')?.addEventListener('click', () => { S.recaps[today()] = { skipped: true }; save(); viewHome(); });
 }
 
+// Sessions are saved after every card so an unfinished class can be resumed later (even on another day).
+function persistQ() { S.session = Q && !Q.cram && Q.list.length ? { list: Q.list, done: Q.done, total: Q.total, day: Q.day } : null; save(); }
+function newSession() { Q = { list: buildQueue(), done: 0, day: today() }; Q.total = Q.list.length; persistQ(); }
+function resumeSession() { if (!S.session || !S.session.list.length) return false; Q = { ...S.session }; return true; }
 function viewStudy() {
   if (!Q || !Q.list.length) {
-    if (Q && Q.done) { view().innerHTML = `<div class="done"><div class="emoji">${Q.cram ? '💪' : '🎉'}</div><h2>${Q.cram ? t('practiceDone') : t('sessionDone')}</h2>${Q.label ? `<p class="muted">${esc(Q.label)}</p>` : ''}<p>${Q.done} ${t('reviewed')}</p><a class="primary" href="#home">${t('backHome')}</a></div>`; Q = null; return; }
-    Q = { list: buildQueue(), done: 0 }; Q.total = Q.list.length;
+    if (Q && Q.done) { if (!Q.cram) { S.session = null; save(); } view().innerHTML = `<div class="done"><div class="emoji">${Q.cram ? '💪' : '🎉'}</div><h2>${Q.cram ? t('practiceDone') : t('sessionDone')}</h2>${Q.label ? `<p class="muted">${esc(Q.label)}</p>` : ''}<p>${Q.done} ${t('reviewed')}</p><a class="primary" href="#home">${t('backHome')}</a></div>`; Q = null; return; }
+    if (!resumeSession()) newSession();
     if (!Q.list.length) { view().innerHTML = `<p class="muted center pad">${t('nothing')}</p>`; Q = null; return; }
   }
   renderCard(Q.list[0]);
@@ -472,7 +488,10 @@ function renderCard(id) {
   let front = '', back = '', input = null, answers = [], art = false, autoSay = null;
   const kindChip = `${Q.cram ? `<span class="chip on">${t('practiceMode')}</span>` : ''}<span class="chip">${t('kind_' + c.kind)}</span>`;
 
-  if (c.kind === 'g') {
+  if (c.kind === 'x') {
+    front = `<div class="chips">${kindChip}<span class="chip">${esc(c.u.lvl)}·${c.u.n}</span><span class="chip">${esc(L(c.u.title))}</span></div><div id="exhost"></div>`;
+    input = 'ex';
+  } else if (c.kind === 'g') {
     const d = c.drill; const ui = S.settings.ui;
     const parts = d.q.split('___');
     front = `<div class="chips">${kindChip}<span class="chip">${c.topic.lvl}</span></div><h3 class="gt">${esc(c.topic[ui] || c.topic.de)}</h3>
@@ -516,7 +535,7 @@ function renderCard(id) {
       <div class="back" id="back" hidden>${back}</div>
     </article>
     <div class="actions" id="actions">
-      ${input ? `<button class="primary big" id="check">${t('check')}</button>` : `<button class="primary big" id="reveal">${t('show')}</button>`}
+      ${input === 'ex' ? '' : input ? `<button class="primary big" id="check">${t('check')}</button>` : `<button class="primary big" id="reveal">${t('show')}</button>`}
     </div>`;
 
   if (S.settings.autoplay && autoSay && speechUnlocked) setTimeout(() => speak(autoSay), 250);
@@ -537,6 +556,12 @@ function renderCard(id) {
     $('#back').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
+  if (c.kind === 'x') {
+    const host = $('#exhost');
+    host.addEventListener('override', () => showRating(3));
+    renderExercise(host, c.ex, ok => showRating(ok ? 3 : 1));
+    return;
+  }
   $('#reveal')?.addEventListener('click', () => showRating(null));
   $('#check')?.addEventListener('click', () => {
     let verdict;
@@ -586,14 +611,15 @@ function answer(id, g, next) {
   const wasNew = !S.cards[id];
   S.cards[id] = next;
   rollDay(); bumpStreak(); S.daily.reviews++;
+  const lessonDay = Q.day || today();
   if (wasNew) {
-    if (id.startsWith('g:')) S.daily.grammarDone++; else S.daily.newDone++;
-    const d = today(); (S.history[d] = S.history[d] || []).push(id); // remembered for tomorrow's recap
+    if (lessonDay === today()) { if (id.startsWith('g:')) S.daily.grammarDone++; else S.daily.newDone++; }
+    (S.history[lessonDay] = S.history[lessonDay] || []).push(id); // remembered for the next recap
   }
   Q.list.shift();
   if (next.st === 'learn') Q.list.splice(Math.min(g === 1 ? 3 : 6, Q.list.length), 0, id); // see it again this session
   else Q.done++;
-  save(); renderStreak(); viewStudy();
+  persistQ(); renderStreak(); viewStudy();
 }
 
 function viewBrowse() {
@@ -761,8 +787,8 @@ function recapItems(lesson) {
   const seen = new Set(), items = [];
   for (const id of lesson.ids) {
     const c = parseCard(id); if (!c) continue;
-    const key = c.kind === 'g' ? id : c.w.id; if (seen.has(key)) continue; seen.add(key);
-    items.push(c.kind === 'g' ? { type: 'gap', c, id } : { w: c.w, id: cardId(c.w.id, 'r') });
+    const key = c.kind === 'g' || c.kind === 'x' ? id : c.w.id; if (seen.has(key)) continue; seen.add(key);
+    items.push(c.kind === 'g' ? { type: 'gap', c, id } : c.kind === 'x' ? { type: 'ex', c, id } : { w: c.w, id: cardId(c.w.id, 'r') });
   }
   const pick = shuffle(items).slice(0, 15);
   pick.forEach(it => { // choose a question type per word, mixing directions
@@ -800,6 +826,18 @@ function viewRecap() {
   if (R.i >= R.items.length) return recapResults();
   const it = R.items[R.i]; const pct = Math.round(100 * R.i / R.items.length);
   let q = '', opts = null, correct = null, typed = null;
+  if (it.type === 'ex') {
+    view().innerHTML = `<div class="recap-head"><b>${t('recapTitle')}</b><span>${R.i + 1}/${R.items.length}</span></div>
+      <div class="progress"><i style="width:${pct}%"></i></div><article class="flash"><div class="chips"><span class="chip">${esc(it.c.u.lvl)}·${it.c.u.n}</span></div><div id="exhost"></div></article><div class="actions" id="actions"></div>`;
+    let counted = false;
+    const fin = ok => { if (counted) return; counted = true; if (ok) R.score++; else R.missed.push(it);
+      $('#actions').innerHTML = `<button class="primary big" id="next">${R.i + 1 < R.items.length ? t('recapNext') : t('recapFinish')}</button>`;
+      $('#next').onclick = () => { R.i++; viewRecap(); }; };
+    const host = $('#exhost');
+    host.addEventListener('override', () => { const k = R.missed.indexOf(it); if (k >= 0) { R.missed.splice(k, 1); R.score++; } });
+    renderExercise(host, it.c.ex, ok => fin(ok));
+    return;
+  }
   if (it.type === 'gap') {
     const d = it.c.drill, parts = d.q.split('___');
     q = `<p class="muted">${esc(it.c.topic[S.settings.ui])}</p><div class="cloze">${esc(parts[0])}<input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${esc(parts[1] || '')}</div>`;
@@ -853,7 +891,7 @@ function viewLessons() {
     const ids = S.history[d]; const words = [...new Set(ids.filter(i => !i.startsWith('g:')).map(i => i.split(':')[0]))].map(w => DATA.words[w]).filter(Boolean);
     const gTopics = [...new Set(ids.filter(i => i.startsWith('g:')).map(i => i.split(':')[1]))].map(id => DATA.grammar.find(x => x.id === id)).filter(Boolean);
     const log = (S.recapLog || {})[d];
-    return `<section class="lesson"><div class="lh"><b>${esc(fmtDay(d))}</b>${d === today() ? `<span class="chip">${t('todayLbl')}</span>` : ''}${log ? `<span class="chip">${t('recapScore')} ${log.score}/${log.total}</span>` : ''}</div>
+    return `<section class="lesson"><div class="lh"><b>${esc(fmtDay(d))}</b>${d === today() ? `<span class="chip">${t('todayLbl')}</span>` : ''}${S.session && S.session.day === d && S.session.list.length ? `<span class="chip warn">${t('unfinishedChip')} · ${S.session.list.length}</span>` : ''}${log ? `<span class="chip">${t('recapScore')} ${log.score}/${log.total}</span>` : ''}</div>
       <div class="lw">${words.slice(0, 14).map(w => `${w.art ? `<span class="art ${artClass(w.art)}">${w.art}</span> ` : ''}${esc(w.de)}`).join(' · ')}${words.length > 14 ? ` <span class="muted">+${words.length - 14}</span>` : ''}</div>
       ${gTopics.length ? `<div class="lg">§ ${gTopics.map(x => esc(x[S.settings.ui])).join(' · ')}</div>` : ''}
       <div class="rbtns"><button data-quiz="${d}">${t('quizLbl')}</button><button class="primary" data-study="${d}">${t('studyAgain')}</button></div></section>`;
@@ -881,6 +919,7 @@ function recapResults() {
     <h2>${R.score}/${R.items.length} · ${pct}%</h2><p>${verdict}</p>
     ${R.missed.length ? `<section class="card-lite" style="text-align:left"><h3>${t('recapMissed')}</h3><ul class="missed">${R.missed.map(it => it.w
       ? `<li><span>${it.w.art ? `<span class="art ${artClass(it.w.art)}">${it.w.art}</span> ` : ''}<b>${esc(it.w.de)}</b></span><span class="muted">${esc(meaning(it.w))}</span></li>`
+      : it.type === 'ex' ? `<li><span>${esc(it.c.ex.q || L(it.c.ex.prompt) || L(it.c.u.title))}</span></li>`
       : `<li><span>${esc(it.c.drill.q.replace('___', it.c.drill.a[0]))}</span></li>`).join('')}</ul><p class="hint">${t('recapRequeued')}</p></section>` : ''}
     <a class="primary big" href="#home" style="margin-top:16px">${t('backHome')}</a></div>`;
   R = null;
@@ -893,9 +932,11 @@ function closeModal() { $('#modal').hidden = true; }
 /* ---------------- router ---------------- */
 function route() {
   closeModal();
-  const name = (location.hash || '#home').slice(1);
-  const views = { lessons: viewLessons, recap: viewRecap, home: viewHome, study: viewStudy, browse: viewBrowse, grammar: viewGrammar, settings: viewSettings, guide: viewGuide };
-  setTab(['guide', 'recap', 'lessons'].includes(name) ? 'home' : name);
+  const full = (location.hash || '#home').slice(1);
+  const [name, arg] = full.split('/');
+  if (name === 'lesson') { setTab('course'); return viewLesson(arg); }
+  const views = { course: viewCourse, lessons: viewLessons, recap: viewRecap, home: viewHome, study: viewStudy, browse: viewBrowse, grammar: viewGrammar, settings: viewSettings, guide: viewGuide };
+  setTab(['guide', 'recap', 'lessons'].includes(name) ? 'home' : name === 'grammar' ? 'course' : name);
   (views[name] || viewHome)();
   view().scrollTop = 0; window.scrollTo(0, 0);
 }

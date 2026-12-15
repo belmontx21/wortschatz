@@ -24,15 +24,15 @@
 <main id="view" tabindex="-1"></main>
 <nav class="tabs" id="tabs">
   <a href="#home" data-tab="home"><span class="ico">◎</span><span data-t="navHome"></span></a>
-  <a href="#study" data-tab="study"><span class="ico">▶</span><span data-t="navStudy"></span></a>
+  <a href="#course" data-tab="course"><span class="ico">❖</span><span data-t="navCourse"></span></a>
+  <a href="#study" data-tab="study"><span class="ico">↻</span><span data-t="navReview"></span></a>
   <a href="#browse" data-tab="browse"><span class="ico">≡</span><span data-t="navBrowse"></span></a>
-  <a href="#grammar" data-tab="grammar"><span class="ico">§</span><span data-t="navGrammar"></span></a>
   <a href="#settings" data-tab="settings"><span class="ico">⚙</span><span data-t="navSettings"></span></a>
 </nav>
 <div id="modal" class="modal" hidden><div class="sheet" role="dialog" aria-modal="true"><button class="close" id="modalClose" aria-label="Close">✕</button><div id="modalBody"></div></div></div>
 <div id="errbox" hidden style="position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:99;background:#b3261e;color:#fff;padding:10px 12px;border-radius:12px;font:13px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap"></div>
 <script>
-  window.APP_VERSION = 'v4';
+  window.APP_VERSION = 'v5';
   (function () {
     var box = document.getElementById('errbox');
     function show(msg) { box.hidden = false; box.textContent = 'Wortschatz ' + window.APP_VERSION + ' error:\n' + msg + '\n\n(Screenshot this and send it to Claude)'; }
@@ -47,6 +47,7 @@
     }
   })();
 </script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
+<script src="course.js?v=5"></script>
 </body>
 </html>

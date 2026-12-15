@@ -4,7 +4,8 @@ const FILES = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
   './data/decks.json', './data/core.json', './data/beruf.json', './data/design.json',
-  './data/redemittel.json', './data/grammar.json'
+  './data/redemittel.json', './data/grammar.json', './course.js',
+  './data/course/index.json', ...['01','02','03','04','05','06','07','08'].map(n => `./data/course/a2-${n}.json`)
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION)

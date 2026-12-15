@@ -1,0 +1,950 @@
+{
+ "id": "a2-05",
+ "lvl": "A2",
+ "n": 5,
+ "title": {
+  "de": "Der erste Tag im Team",
+  "en": "First day in the team",
+  "es": "El primer día en el equipo"
+ },
+ "theme": {
+  "en": "Rules, permissions and obligations at work",
+  "es": "Normas, permisos y obligaciones en el trabajo"
+ },
+ "grammarTopic": {
+  "en": "Modal verbs: present, past, meanings; nicht müssen vs. nicht dürfen; Imperativ",
+  "es": "Verbos modales: presente, pasado, significados; nicht müssen frente a nicht dürfen; imperativo"
+ },
+ "goals": {
+  "en": [
+   "explain rules and ask for permission",
+   "use all six modal verbs (+ möchte) in the present and past",
+   "distinguish „du musst nicht“ (no need) from „du darfst nicht“ (forbidden)",
+   "give instructions with the imperative (du, ihr, Sie)",
+   "use the double infinitive frame: Ich muss heute länger arbeiten."
+  ],
+  "es": [
+   "explicar normas y pedir permiso",
+   "usar los seis verbos modales (+ möchte) en presente y pasado",
+   "distinguir „du musst nicht“ (no hace falta) de „du darfst nicht“ (prohibido)",
+   "dar instrucciones con el imperativo (du, ihr, Sie)",
+   "usar el marco con infinitivo: Ich muss heute länger arbeiten."
+  ]
+ },
+ "text": {
+  "kind": "dialog",
+  "title": "Onboarding",
+  "intro": {
+   "en": "Leon is the new intern. On his first day Sofía shows him how things work in the studio.",
+   "es": "Leon es el nuevo becario. En su primer día, Sofía le explica cómo funciona el estudio."
+  },
+  "lines": [
+   {
+    "sp": "Sofía",
+    "de": "Willkommen, Leon! Komm, ich zeige dir zuerst deinen Platz. Hier kannst du sitzen.",
+    "en": "Welcome, Leon! Come, I'll show you your desk first. You can sit here.",
+    "es": "¡Bienvenido, Leon! Ven, primero te enseño tu sitio. Aquí te puedes sentar."
+   },
+   {
+    "sp": "Leon",
+    "de": "Danke! Muss ich jeden Tag um neun Uhr hier sein?",
+    "en": "Thanks! Do I have to be here at nine every day?",
+    "es": "¡Gracias! ¿Tengo que estar aquí todos los días a las nueve?"
+   },
+   {
+    "sp": "Sofía",
+    "de": "Nein, du musst nicht um neun kommen. Wir haben Gleitzeit. Aber um zehn ist das Daily – da sollen alle dabei sein.",
+    "en": "No, you don't have to come at nine. We have flexitime. But the daily stand-up is at ten – everyone's supposed to be there.",
+    "es": "No, no hace falta que vengas a las nueve. Tenemos horario flexible. Pero a las diez es el daily y todos deben estar."
+   },
+   {
+    "sp": "Leon",
+    "de": "Okay. Darf ich auch von zu Hause arbeiten?",
+    "en": "Okay. Am I allowed to work from home too?",
+    "es": "Vale. ¿Puedo trabajar también desde casa?"
+   },
+   {
+    "sp": "Sofía",
+    "de": "Ja, zwei Tage pro Woche darfst du im Homeoffice arbeiten. Sag Frau Becker nur rechtzeitig Bescheid.",
+    "en": "Yes, you're allowed to work from home two days a week. Just let Ms Becker know in good time.",
+    "es": "Sí, dos días a la semana puedes teletrabajar. Solo avisa a la señora Becker con tiempo."
+   },
+   {
+    "sp": "Leon",
+    "de": "Und was darf ich auf keinen Fall machen?",
+    "en": "And what must I absolutely not do?",
+    "es": "¿Y qué no debo hacer bajo ningún concepto?"
+   },
+   {
+    "sp": "Sofía",
+    "de": "Du darfst keine Kundendateien auf deinem privaten Laptop speichern. Das ist wegen des Datenschutzes verboten.",
+    "en": "You mustn't save client files on your private laptop. That's forbidden because of data protection.",
+    "es": "No puedes guardar archivos de clientes en tu portátil personal. Está prohibido por la protección de datos."
+   },
+   {
+    "sp": "Leon",
+    "de": "Verstanden. Ich wollte eigentlich gestern schon die Software installieren, aber ich konnte mich nicht einloggen.",
+    "en": "Understood. I actually wanted to install the software yesterday, but I couldn't log in.",
+    "es": "Entendido. En realidad ya quería instalar el software ayer, pero no pude iniciar sesión."
+   },
+   {
+    "sp": "Sofía",
+    "de": "Kein Problem, das kann die IT heute machen. Schreib ihnen einfach eine Nachricht. Möchtest du einen Kaffee?",
+    "en": "No problem, IT can do that today. Just write them a message. Would you like a coffee?",
+    "es": "No pasa nada, eso lo puede hacer hoy el equipo de IT. Escríbeles un mensaje. ¿Quieres un café?"
+   },
+   {
+    "sp": "Leon",
+    "de": "Gern! Und – muss man hier eigentlich du oder Sie sagen?",
+    "en": "Yes please! And – do people say du or Sie here?",
+    "es": "¡Sí, gracias! Y… ¿aquí hay que decir du o Sie?"
+   },
+   {
+    "sp": "Sofía",
+    "de": "Im Team sagen wir du. Nur Frau Becker möchte gern gesiezt werden.",
+    "en": "In the team we say du. Only Ms Becker prefers to be addressed as Sie.",
+    "es": "En el equipo nos tuteamos. Solo la señora Becker prefiere que le hablen de usted."
+   }
+  ],
+  "questions": [
+   {
+    "t": "mc",
+    "q": "Muss Leon um neun Uhr im Büro sein?",
+    "o": [
+     "Nein, es gibt Gleitzeit.",
+     "Ja, immer.",
+     "Nur am Montag."
+    ],
+    "c": 0
+   },
+   {
+    "t": "mc",
+    "q": "Was ist verboten?",
+    "o": [
+     "Kundendateien privat speichern",
+     "Im Homeoffice arbeiten",
+     "Du sagen"
+    ],
+    "c": 0
+   },
+   {
+    "t": "mc",
+    "q": "Warum konnte Leon die Software nicht installieren?",
+    "o": [
+     "Er konnte sich nicht einloggen.",
+     "Er hatte keinen Laptop.",
+     "Er wollte nicht."
+    ],
+    "c": 0
+   }
+  ]
+ },
+ "grammar": [
+  {
+   "h": {
+    "en": "1 · Forms in the present",
+    "es": "1 · Formas en presente"
+   },
+   "p": {
+    "en": "Modal verbs are irregular in the **singular**: ich and er/sie/es have **no ending** and are identical, and most change their vowel. The plural is regular.",
+    "es": "Los modales son irregulares en el **singular**: ich y er/sie/es **no llevan terminación** y son iguales; la mayoría cambia de vocal. El plural es regular."
+   },
+   "table": {
+    "head": [
+     "",
+     "können",
+     "müssen",
+     "dürfen",
+     "wollen",
+     "sollen",
+     "mögen",
+     "möchten"
+    ],
+    "rows": [
+     [
+      "ich",
+      "**kann**",
+      "**muss**",
+      "**darf**",
+      "**will**",
+      "**soll**",
+      "**mag**",
+      "möchte"
+     ],
+     [
+      "du",
+      "kannst",
+      "musst",
+      "darfst",
+      "willst",
+      "sollst",
+      "magst",
+      "möchtest"
+     ],
+     [
+      "er/sie/es",
+      "**kann**",
+      "**muss**",
+      "**darf**",
+      "**will**",
+      "**soll**",
+      "**mag**",
+      "möchte"
+     ],
+     [
+      "wir",
+      "können",
+      "müssen",
+      "dürfen",
+      "wollen",
+      "sollen",
+      "mögen",
+      "möchten"
+     ],
+     [
+      "ihr",
+      "könnt",
+      "müsst",
+      "dürft",
+      "wollt",
+      "sollt",
+      "mögt",
+      "möchtet"
+     ],
+     [
+      "sie/Sie",
+      "können",
+      "müssen",
+      "dürfen",
+      "wollen",
+      "sollen",
+      "mögen",
+      "möchten"
+     ]
+    ]
+   }
+  },
+  {
+   "h": {
+    "en": "2 · The sentence frame",
+    "es": "2 · El marco de la frase"
+   },
+   "p": {
+    "en": "The modal verb is conjugated in **position 2**; the main verb goes to the **end in the infinitive** (without zu). In a subordinate clause, the modal verb comes last.",
+    "es": "El modal va conjugado en **posición 2**; el verbo principal va **al final en infinitivo** (sin zu). En subordinada, el modal es lo último."
+   },
+   "ex": [
+    {
+     "de": "Ich **muss** heute länger **arbeiten**.",
+     "en": "I have to work late today.",
+     "es": "Hoy tengo que trabajar más."
+    },
+    {
+     "de": "Leon **kann** sich nicht **einloggen**.",
+     "en": "Leon can't log in.",
+     "es": "Leon no puede iniciar sesión."
+    },
+    {
+     "de": "…, weil ich heute länger arbeiten **muss**.",
+     "en": "…because I have to work late today.",
+     "es": "…porque hoy tengo que trabajar más."
+    }
+   ]
+  },
+  {
+   "h": {
+    "en": "3 · What each modal verb means",
+    "es": "3 · Qué significa cada modal"
+   },
+   "table": {
+    "head": [
+     {
+      "en": "verb",
+      "es": "verbo"
+     },
+     {
+      "en": "meaning",
+      "es": "significado"
+     },
+     {
+      "en": "example",
+      "es": "ejemplo"
+     }
+    ],
+    "rows": [
+     [
+      "können",
+      {
+       "en": "ability, possibility, (informal) permission",
+       "es": "capacidad, posibilidad, permiso (informal)"
+      },
+      "Ich kann gut zeichnen. Hier kannst du sitzen."
+     ],
+     [
+      "dürfen",
+      {
+       "en": "permission; with nicht: prohibition",
+       "es": "permiso; con nicht: prohibición"
+      },
+      "Darf ich das Fenster öffnen?"
+     ],
+     [
+      "müssen",
+      {
+       "en": "necessity, obligation (from circumstances or yourself)",
+       "es": "necesidad, obligación (por las circunstancias o por uno mismo)"
+      },
+      "Ich muss den Bus nehmen."
+     ],
+     [
+      "sollen",
+      {
+       "en": "obligation from **another person** or a rule; advice",
+       "es": "obligación que viene de **otra persona** o de una norma; consejo"
+      },
+      "Der Arzt sagt, ich soll viel trinken."
+     ],
+     [
+      "wollen",
+      {
+       "en": "firm intention, plan",
+       "es": "intención firme, plan"
+      },
+      "Ich will Deutsch auf C1 lernen."
+     ],
+     [
+      "möchten",
+      {
+       "en": "polite wish (Konjunktiv II of mögen)",
+       "es": "deseo cortés (Konjunktiv II de mögen)"
+      },
+      "Ich möchte einen Kaffee."
+     ],
+     [
+      "mögen",
+      {
+       "en": "to like (mostly with a noun, not with a verb)",
+       "es": "gustar (casi siempre con sustantivo)"
+      },
+      "Ich mag Typografie."
+     ]
+    ]
+   }
+  },
+  {
+   "h": {
+    "en": "4 · The big trap: nicht müssen ≠ nicht dürfen",
+    "es": "4 · La gran trampa: nicht müssen ≠ nicht dürfen"
+   },
+   "p": {
+    "en": "**nicht müssen** = it is **not necessary** (you can if you want). **nicht dürfen** = it is **forbidden**. English „must not“ = **nicht dürfen**! Alternative for nicht müssen: **nicht brauchen zu** (Du brauchst nicht zu kommen).",
+    "es": "**nicht müssen** = **no es necesario** (puedes si quieres). **nicht dürfen** = está **prohibido**. Alternativa para nicht müssen: **nicht brauchen zu** (Du brauchst nicht zu kommen)."
+   },
+   "ex": [
+    {
+     "de": "Du **musst nicht** um neun kommen.",
+     "en": "You don't have to come at nine.",
+     "es": "No hace falta que vengas a las nueve."
+    },
+    {
+     "de": "Du **darfst nicht** rauchen.",
+     "en": "You mustn't smoke.",
+     "es": "No puedes fumar (prohibido)."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Du musst hier nicht parken! (= prohibido)",
+     "right": "Du darfst hier nicht parken!",
+     "en": "A prohibition is nicht dürfen.",
+     "es": "Una prohibición es nicht dürfen."
+    },
+    {
+     "wrong": "Ich will einen Kaffee, bitte.",
+     "right": "Ich möchte einen Kaffee, bitte.",
+     "en": "„will“ sounds demanding when ordering; use möchte. And „ich will“ is never the English future.",
+     "es": "„will“ suena exigente al pedir; usa möchte."
+    }
+   ]
+  },
+  {
+   "h": {
+    "en": "5 · Past tense: Präteritum",
+    "es": "5 · Pasado: Präteritum"
+   },
+   "p": {
+    "en": "Modal verbs are almost always used in the **Präteritum**, even in speech. Stem **without umlaut** + **-te**: können → konnte, müssen → musste, dürfen → durfte, wollen → wollte, sollen → sollte, mögen → mochte. „möchten“ has no past form – use **wollte**.",
+    "es": "Los modales casi siempre se usan en **Präteritum**, incluso al hablar. Raíz **sin diéresis** + **-te**: können → konnte, müssen → musste, dürfen → durfte, wollen → wollte, sollen → sollte, mögen → mochte. „möchten“ no tiene pasado: usa **wollte**."
+   },
+   "table": {
+    "head": [
+     "",
+     "können",
+     "müssen",
+     "wollen"
+    ],
+    "rows": [
+     [
+      "ich",
+      "konnte",
+      "musste",
+      "wollte"
+     ],
+     [
+      "du",
+      "konntest",
+      "musstest",
+      "wolltest"
+     ],
+     [
+      "er/sie/es",
+      "konnte",
+      "musste",
+      "wollte"
+     ],
+     [
+      "wir",
+      "konnten",
+      "mussten",
+      "wollten"
+     ],
+     [
+      "ihr",
+      "konntet",
+      "musstet",
+      "wolltet"
+     ],
+     [
+      "sie/Sie",
+      "konnten",
+      "mussten",
+      "wollten"
+     ]
+    ]
+   }
+  },
+  {
+   "h": {
+    "en": "6 · The imperative",
+    "es": "6 · El imperativo"
+   },
+   "p": {
+    "en": "**du:** stem without -st and without du (komm!, schreib!, sag!); verbs with e → i keep the i (nimm!, gib!, lies!) but a → ä loses the umlaut (fahr!, schlaf!). **ihr:** the ihr form without ihr (kommt!, schreibt!). **Sie:** verb + Sie (Kommen Sie!). Separable prefix at the end: Ruf mich an! Add **bitte, doch, mal** to sound friendly.",
+    "es": "**du:** raíz sin -st y sin du (komm!, schreib!, sag!); los verbos e → i mantienen la i (nimm!, gib!, lies!) pero a → ä pierde la diéresis (fahr!, schlaf!). **ihr:** forma de ihr sin ihr (kommt!, schreibt!). **Sie:** verbo + Sie (Kommen Sie!). El prefijo separable al final: Ruf mich an! Con **bitte, doch, mal** suena amable."
+   },
+   "table": {
+    "head": [
+     "",
+     "du",
+     "ihr",
+     "Sie"
+    ],
+    "rows": [
+     [
+      "kommen",
+      "Komm!",
+      "Kommt!",
+      "Kommen Sie!"
+     ],
+     [
+      "nehmen",
+      "Nimm!",
+      "Nehmt!",
+      "Nehmen Sie!"
+     ],
+     [
+      "anrufen",
+      "Ruf … an!",
+      "Ruft … an!",
+      "Rufen Sie … an!"
+     ],
+     [
+      "sein",
+      "Sei ruhig!",
+      "Seid ruhig!",
+      "Seien Sie ruhig!"
+     ]
+    ]
+   }
+  }
+ ],
+ "words": [
+  {
+   "ref": "v-koennen"
+  },
+  {
+   "ref": "v-muessen"
+  },
+  {
+   "ref": "v-duerfen"
+  },
+  {
+   "ref": "v-sollen"
+  },
+  {
+   "ref": "v-wollen"
+  },
+  {
+   "id": "c5-gleitzeit",
+   "de": "Gleitzeit",
+   "pos": "n",
+   "art": "die",
+   "gen": "der Gleitzeit",
+   "pl": "",
+   "es": "horario flexible",
+   "en": "flexitime",
+   "ipa": "ˈɡlaɪ̯tˌtsaɪ̯t",
+   "rEs": "GLAIT-tsait",
+   "rEn": "GLYTE-tsite",
+   "ex": "Bei uns gibt es Gleitzeit.",
+   "exEs": "Aquí tenemos horario flexible.",
+   "exEn": "We have flexitime here.",
+   "lvl": "B1",
+   "topic": "beruf"
+  },
+  {
+   "id": "c5-homeoffice",
+   "de": "Homeoffice",
+   "pos": "n",
+   "art": "das",
+   "gen": "des Homeoffice",
+   "pl": "",
+   "es": "teletrabajo",
+   "en": "working from home",
+   "ipa": "ˈhoːmˌʔɔfɪs",
+   "rEs": "JOUM-o-fis",
+   "rEn": "HOME-off-is",
+   "ex": "Morgen arbeite ich im Homeoffice.",
+   "exEs": "Mañana teletrabajo.",
+   "exEn": "Tomorrow I'm working from home.",
+   "lvl": "B1",
+   "topic": "beruf",
+   "noteEs": "Pseudoanglicismo: en inglés no se usa así.",
+   "noteEn": "A pseudo-anglicism: English speakers say „working from home“."
+  },
+  {
+   "id": "c5-bescheid",
+   "de": "Bescheid sagen",
+   "pos": "phrase",
+   "es": "avisar",
+   "en": "to let sb. know",
+   "ipa": "bəˈʃaɪ̯t ˈzaːɡn̩",
+   "rEs": "be-SHAIT ZAA-guen",
+   "rEn": "buh-SHYTE ZAH-gn",
+   "ex": "Sag mir bitte Bescheid, wenn du fertig bist.",
+   "exEs": "Avísame cuando termines, por favor.",
+   "exEn": "Let me know when you're done.",
+   "lvl": "B1",
+   "topic": "kommunikation",
+   "val": "jmdm. (Dat) Bescheid sagen/geben · sagte Bescheid · hat Bescheid gesagt"
+  },
+  {
+   "id": "c5-verboten",
+   "de": "verboten",
+   "pos": "adj",
+   "es": "prohibido",
+   "en": "forbidden",
+   "ipa": "fɛɐ̯ˈboːtn̩",
+   "rEs": "fer-BOO-ten",
+   "rEn": "fair-BOH-tn",
+   "ex": "Rauchen ist hier verboten.",
+   "exEs": "Aquí está prohibido fumar.",
+   "exEn": "Smoking is forbidden here.",
+   "lvl": "A2",
+   "topic": "alltag",
+   "ant": "erlaubt",
+   "noteEs": "Verbo: verbieten – verbot – hat verboten.",
+   "noteEn": "Verb: verbieten – verbot – hat verboten."
+  },
+  {
+   "id": "c5-erlaubt",
+   "de": "erlaubt",
+   "pos": "adj",
+   "es": "permitido",
+   "en": "allowed",
+   "ipa": "ɛɐ̯ˈlaʊ̯pt",
+   "rEs": "er-LAUPT",
+   "rEn": "air-LOWPT",
+   "ex": "Ist es erlaubt, hier zu fotografieren?",
+   "exEs": "¿Está permitido hacer fotos aquí?",
+   "exEn": "Is it allowed to take photos here?",
+   "lvl": "A2",
+   "topic": "alltag",
+   "ant": "verboten",
+   "noteEs": "Verbo: jmdm. etw. erlauben.",
+   "noteEn": "Verb: jmdm. etw. erlauben."
+  },
+  {
+   "id": "c5-datei",
+   "de": "Datei",
+   "pos": "n",
+   "art": "die",
+   "gen": "der Datei",
+   "pl": "Dateien",
+   "es": "archivo (informático)",
+   "en": "file (computer)",
+   "ipa": "daˈtaɪ̯",
+   "rEs": "da-TAI",
+   "rEn": "dah-TYE",
+   "ex": "Kannst du mir die Datei schicken?",
+   "exEs": "¿Me puedes enviar el archivo?",
+   "exEn": "Can you send me the file?",
+   "lvl": "A2",
+   "topic": "beruf",
+   "noteEs": "der Ordner = carpeta. die Akte = expediente en papel.",
+   "noteEn": "der Ordner = folder. die Akte = paper file."
+  },
+  {
+   "id": "c5-speichern",
+   "de": "speichern",
+   "pos": "v",
+   "prt": "speicherte",
+   "pp": "gespeichert",
+   "aux": "haben",
+   "es": "guardar (datos)",
+   "en": "to save (data)",
+   "ipa": "ˈʃpaɪ̯çɐn",
+   "rEs": "SHPAI-çern",
+   "rEn": "SHPYE-çern",
+   "ex": "Hast du die Datei gespeichert?",
+   "exEs": "¿Has guardado el archivo?",
+   "exEn": "Did you save the file?",
+   "lvl": "A2",
+   "topic": "beruf"
+  },
+  {
+   "id": "c5-einloggen",
+   "de": "sich einloggen",
+   "pos": "v",
+   "refl": true,
+   "sep": "ein",
+   "prt": "loggte sich ein",
+   "pp": "eingeloggt",
+   "aux": "haben",
+   "es": "iniciar sesión",
+   "en": "to log in",
+   "ipa": "ˈaɪ̯nˌlɔɡn̩",
+   "rEs": "AIN-lo-guen",
+   "rEn": "INE-log-n",
+   "ex": "Ich kann mich nicht einloggen.",
+   "exEs": "No puedo iniciar sesión.",
+   "exEn": "I can't log in.",
+   "lvl": "B1",
+   "topic": "beruf",
+   "ant": "sich ausloggen"
+  },
+  {
+   "id": "c5-datenschutz",
+   "de": "Datenschutz",
+   "pos": "n",
+   "art": "der",
+   "gen": "des Datenschutzes",
+   "pl": "",
+   "es": "protección de datos",
+   "en": "data protection",
+   "ipa": "ˈdaːtn̩ˌʃʊts",
+   "rEs": "DAA-ten-shuts",
+   "rEn": "DAH-tn-shoots",
+   "ex": "Der Datenschutz ist in Deutschland sehr wichtig.",
+   "exEs": "La protección de datos es muy importante en Alemania.",
+   "exEn": "Data protection is very important in Germany.",
+   "lvl": "B1",
+   "topic": "beruf",
+   "noteEs": "DSGVO = Datenschutz-Grundverordnung (RGPD).",
+   "noteEn": "DSGVO = Datenschutz-Grundverordnung (GDPR)."
+  },
+  {
+   "id": "c5-siezen",
+   "de": "siezen",
+   "pos": "v",
+   "prt": "siezte",
+   "pp": "gesiezt",
+   "aux": "haben",
+   "es": "hablar de usted",
+   "en": "to address with Sie",
+   "ipa": "ˈziːtsn̩",
+   "rEs": "ZII-tsen",
+   "rEn": "ZEE-tsn",
+   "ex": "Im Büro siezen wir die Kunden.",
+   "exEs": "En la oficina hablamos de usted a los clientes.",
+   "exEn": "In the office we use Sie with clients.",
+   "lvl": "B1",
+   "topic": "kommunikation",
+   "ant": "duzen",
+   "noteEs": "„Wollen wir uns duzen?“ = ¿nos tuteamos?",
+   "noteEn": "„Wollen wir uns duzen?“ = shall we use du?"
+  },
+  {
+   "id": "c5-rechtzeitig",
+   "de": "rechtzeitig",
+   "pos": "adj",
+   "es": "a tiempo, con antelación",
+   "en": "in good time",
+   "ipa": "ˈʁɛçtˌtsaɪ̯tɪç",
+   "rEs": "REÇT-tsai-tiç",
+   "rEn": "REÇT-tsye-tiç",
+   "ex": "Bitte melden Sie sich rechtzeitig an.",
+   "exEs": "Por favor, inscríbase con antelación.",
+   "exEn": "Please register in good time.",
+   "lvl": "B1",
+   "topic": "beruf",
+   "noteEs": "pünktlich = puntual (a la hora exacta).",
+   "noteEn": "pünktlich = exactly on time."
+  },
+  {
+   "id": "c5-praktikant",
+   "de": "Praktikant",
+   "pos": "n",
+   "art": "der",
+   "gen": "des Praktikanten",
+   "pl": "Praktikanten",
+   "es": "becario, persona en prácticas",
+   "en": "intern",
+   "ipa": "pʁaktiˈkant",
+   "rEs": "prak-ti-KANT",
+   "rEn": "prahk-tee-KAHNT",
+   "ex": "Der neue Praktikant heißt Leon.",
+   "exEs": "El nuevo becario se llama Leon.",
+   "exEn": "The new intern is called Leon.",
+   "lvl": "B1",
+   "topic": "beruf",
+   "noteEs": "n-Deklination: den/dem/des Praktikanten. Femenino: die Praktikantin. Prácticas = das Praktikum.",
+   "noteEn": "Weak noun: den/dem/des Praktikanten. Feminine: die Praktikantin. Internship = das Praktikum."
+  }
+ ],
+ "exercises": [
+  {
+   "t": "mc",
+   "q": "Morgen ist Feiertag. Du ___ nicht arbeiten.",
+   "o": [
+    "musst",
+    "darfst"
+   ],
+   "c": 0,
+   "why": {
+    "en": "No need → nicht müssen.",
+    "es": "No hace falta → nicht müssen."
+   }
+  },
+  {
+   "t": "mc",
+   "q": "Im Krankenhaus ___ man nicht rauchen.",
+   "o": [
+    "darf",
+    "muss"
+   ],
+   "c": 0,
+   "why": {
+    "en": "Forbidden → nicht dürfen.",
+    "es": "Prohibido → nicht dürfen."
+   }
+  },
+  {
+   "t": "mc",
+   "q": "Meine Chefin sagt, ich ___ den Bericht bis Freitag schicken.",
+   "o": [
+    "soll",
+    "will",
+    "mag"
+   ],
+   "c": 0,
+   "why": {
+    "en": "Obligation from another person → sollen.",
+    "es": "Obligación que viene de otra persona → sollen."
+   }
+  },
+  {
+   "t": "mc",
+   "q": "___ ich Sie kurz stören?",
+   "o": [
+    "Darf",
+    "Muss",
+    "Will"
+   ],
+   "c": 0,
+   "why": {
+    "en": "Asking permission politely → dürfen.",
+    "es": "Pedir permiso con cortesía → dürfen."
+   }
+  },
+  {
+   "t": "gap",
+   "q": "___ du Spanisch sprechen? – Ja, das ist meine Muttersprache. (können)",
+   "a": [
+    [
+     "Kannst",
+     "kannst"
+    ]
+   ],
+   "why": {
+    "en": "du kannst.",
+    "es": "du kannst."
+   }
+  },
+  {
+   "t": "gap",
+   "q": "Leon ___ gestern nicht kommen, weil er krank war. (können, Präteritum)",
+   "a": [
+    [
+     "konnte"
+    ]
+   ],
+   "why": {
+    "en": "Präteritum without umlaut: konnte.",
+    "es": "Präteritum sin diéresis: konnte."
+   }
+  },
+  {
+   "t": "gap",
+   "q": "Als Kind ___ ich Architektin werden. (wollen, Präteritum)",
+   "a": [
+    [
+     "wollte"
+    ]
+   ],
+   "why": {
+    "en": "wollen → wollte.",
+    "es": "wollen → wollte."
+   }
+  },
+  {
+   "t": "gap",
+   "q": "Wir ___ gestern bis acht Uhr arbeiten. (müssen, Präteritum)",
+   "a": [
+    [
+     "mussten"
+    ]
+   ],
+   "why": {
+    "en": "müssen → mussten (wir).",
+    "es": "müssen → mussten (wir)."
+   }
+  },
+  {
+   "t": "order",
+   "words": [
+    "Ich",
+    "muss",
+    "heute",
+    "länger",
+    "im",
+    "Büro",
+    "bleiben"
+   ],
+   "a": [
+    "Ich muss heute länger im Büro bleiben",
+    "Heute muss ich länger im Büro bleiben"
+   ],
+   "tr": {
+    "en": "I have to stay at the office longer today.",
+    "es": "Hoy tengo que quedarme más tiempo en la oficina."
+   }
+  },
+  {
+   "t": "transform",
+   "instr": {
+    "en": "Add the modal verb „können“.",
+    "es": "Añade el modal „können“."
+   },
+   "q": "Leon loggt sich ein.",
+   "a": [
+    "Leon kann sich einloggen."
+   ],
+   "why": {
+    "en": "Modal in position 2, infinitive at the end (separable verb stays together).",
+    "es": "Modal en posición 2, infinitivo al final (el separable va unido)."
+   }
+  },
+  {
+   "t": "transform",
+   "instr": {
+    "en": "Imperative (du).",
+    "es": "Imperativo (du)."
+   },
+   "q": "Du rufst mich morgen an.",
+   "a": [
+    "Ruf mich morgen an!",
+    "Ruf mich morgen an."
+   ],
+   "why": {
+    "en": "Stem + prefix at the end.",
+    "es": "Raíz + prefijo al final."
+   }
+  },
+  {
+   "t": "transform",
+   "instr": {
+    "en": "Imperative (du).",
+    "es": "Imperativo (du)."
+   },
+   "q": "Du nimmst den Schlüssel mit.",
+   "a": [
+    "Nimm den Schlüssel mit!",
+    "Nimm den Schlüssel mit."
+   ],
+   "why": {
+    "en": "e → i verbs keep the i: nimm!",
+    "es": "Los verbos e → i mantienen la i: nimm!"
+   }
+  },
+  {
+   "t": "transform",
+   "instr": {
+    "en": "Imperative (Sie).",
+    "es": "Imperativo (Sie)."
+   },
+   "q": "Sie speichern die Datei.",
+   "a": [
+    "Speichern Sie die Datei!",
+    "Speichern Sie die Datei."
+   ],
+   "why": {
+    "en": "Verb + Sie.",
+    "es": "Verbo + Sie."
+   }
+  },
+  {
+   "t": "fix",
+   "q": "Ich kann nicht kommen, weil ich muss arbeiten.",
+   "a": [
+    "Ich kann nicht kommen, weil ich arbeiten muss."
+   ],
+   "why": {
+    "en": "In the subordinate clause the modal goes last.",
+    "es": "En la subordinada el modal va al final."
+   }
+  },
+  {
+   "t": "fix",
+   "q": "Er muss zu arbeiten.",
+   "a": [
+    "Er muss arbeiten."
+   ],
+   "why": {
+    "en": "No zu after modal verbs.",
+    "es": "Sin zu tras los modales."
+   }
+  },
+  {
+   "t": "fix",
+   "q": "Fährst langsam!",
+   "a": [
+    "Fahr langsam!"
+   ],
+   "why": {
+    "en": "du-imperative: no -st, and a → ä loses the umlaut.",
+    "es": "Imperativo de du: sin -st, y a → ä pierde la diéresis."
+   }
+  },
+  {
+   "t": "speak",
+   "prompt": {
+    "en": "Ask your boss: May I work from home tomorrow? I have to wait for a delivery.",
+    "es": "Pregunta a tu jefa: ¿Puedo teletrabajar mañana? Tengo que esperar un paquete."
+   },
+   "a": [
+    "Darf ich morgen im Homeoffice arbeiten? Ich muss auf eine Lieferung warten."
+   ]
+  }
+ ]
+}
